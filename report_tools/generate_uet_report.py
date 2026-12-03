@@ -1038,43 +1038,55 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         ]))
     story.append(Spacer(1, 3 * mm))
 
-    story.append(Paragraph("4.3. Phân tích 4 hình Waveform thực tế (ModelSim GUI + Bảng giá trị Hex)", styles["H2"]))
+    story.append(Paragraph("4.3. Phân tích 7 hình Waveform thực tế (ModelSim GUI + Bảng giá trị Hex)", styles["H2"]))
     add_bullets(story, [
-        "<b>Nguồn ảnh:</b> Chụp trực tiếp từ cửa sổ Wave của ModelSim 2020.1 (<code>vsim.wlf</code>) theo từng phân đoạn thời gian thực tế.",
+        "<b>Nguồn ảnh:</b> Chụp trực tiếp từ cửa sổ Wave của ModelSim 2020.1 (<code>vsim.wlf</code>) cho đủ cả 7/7 bộ test theo trình tự thực thi.",
         "<b>Lưu ý hiển thị <code>000...</code>:</b> Do khung ngang hiển thị toàn cảnh cả bài test nên bus 32-bit bị thu gọn (và cột giá trị bên trái hiển thị trạng thái cuối tại <code>Now = 1856 ns</code>).",
         "<b>Bảng Hex đi kèm:</b> Mỗi ảnh kèm bảng trích giá trị Hex 32-bit đầy đủ tại các chu kỳ trọng tâm từ <code>testbench/results/waveform_data.csv</code>.",
     ], styles)
 
     wave_specs = [
         (
-            "gui_integration.png",
-            "test_integration",
-            [0, 1, 3, 7, 8, 9, 10, 12, 13, 15, 18],
-            "Hình 4.1: Ảnh chụp Wave ModelSim GUI của test_integration (19 chu kỳ, t = 1390–1570 ns, 0 failures).",
+            "gui_textbook.png",
+            "test_textbook",
+            [0, 4, 7, 8, 10, 11, 12, 14, 15, 16, 18],
+            "Hình 4.1: Ảnh chụp Wave ModelSim GUI của test_textbook (19 chu kỳ, t = 20–200 ns, 0 failures).",
             [
-                "<b>Khởi tạo &amp; chuỗi DP (c0–c6):</b> <code>PC=0x00</code> chạy <code>SUB R0,R15,R15</code> đặt <code>R0=0</code>; chuỗi <code>LDR→LDR→ADD→SUB→AND→ORR</code> truyền dữ liệu liên tiếp (<code>RegWrite=1</code>).",
-                "<b>Ghi &amp; đọc lại RAW (c7–c8):</b> Tại c7 (1460 ns), <code>STR</code> bật <code>MemWrite=1</code> ghi <code>0x1E</code> vào <code>DMEM[0x10]</code>; ngay sau đó c8 <code>LDR</code> đọc lại <code>0x1E</code>.",
-                "<b>Nhánh BEQ (c9–c13):</b> <code>SUBS</code> ở c9 đặt <code>Flags=0010 (Z=0)</code> nên c10 <code>BEQ</code> có <code>PCSrc=0</code> (Not-Taken); <code>SUBS</code> ở c12 đặt <code>Flags=0110 (Z=1)</code> nên c13 <code>BEQ</code> bật <code>PCSrc=1</code> nhảy tới <code>0x3C</code> (tránh bẫy 0x38).",
-                "<b>Kết thúc (c15–c18):</b> Lệnh <code>B</code> tại c15 nhảy tới <code>0x48</code> và <code>STR</code> ghi sentinel <code>0xA5</code> tại <code>0xFC</code>.",
+                "<b>Khởi tạo &amp; chuỗi DP (c0–c6):</b> <code>SUB R0,R15,R15</code> đặt <code>R0=0</code>; các lệnh <code>ADD/SUB/ORR/AND</code> tính <code>R2=5, R3=12, R7=3, R4=7, R5=11</code>.",
+                "<b>Nhánh BEQ Not-Taken &amp; BGE Taken (c7–c10):</b> <code>SUBS</code> ở c7 (11-3=8) đặt <code>Flags=0010 (Z=0)</code> nên <code>BEQ</code> ở c8 đi tuần tự (<code>PCSrc=0</code>); <code>SUBS</code> ở c9 (12-7=5) giúp <code>BGE</code> ở c10 bật <code>PCSrc=1</code> nhảy tới <code>0x30</code>.",
+                "<b>Thực thi có điều kiện ADDLT &amp; lưu/đọc (c11–c15):</b> <code>SUBS</code> ở c11 (3-5=-2) đặt <code>Flags=1000 (N=1, V=0)</code> → <code>ADDLT</code> ở c12 kích hoạt (<code>R7=12</code>), <code>SUB</code> ở c13 tính <code>R7=7</code>; <code>STR</code> (c14) ghi <code>7</code> vào <code>DMEM[0x60]</code> và <code>LDR</code> (c15) đọc lại vào <code>R2</code>.",
+                "<b>Ghi R15, nhảy B &amp; sentinel (c16–c18):</b> <code>ADD R15,R15,R0</code> (c16) bật <code>PCSrc=1</code> nhảy tới <code>0x4C</code>; <code>B</code> (c17) nhảy tới <code>0x58</code> và <code>STR</code> (c18) ghi kết quả chuẩn <code>MEM[100] (0x64) = 7</code>.",
             ],
         ),
         (
-            "gui_branch.png",
-            "test_branch",
-            [4, 5, 8, 10, 11, 13, 17, 20, 23, 26],
-            "Hình 4.2: Ảnh chụp Wave ModelSim GUI của test_branch (27 chu kỳ, t = 1100–1360 ns, 0 failures).",
+            "gui_add_sub.png",
+            "test_add_sub",
+            [0, 8, 11, 16, 18, 20, 23, 25, 27, 30],
+            "Hình 4.2: Ảnh chụp Wave ModelSim GUI của test_add_sub (31 chu kỳ, t = 230–530 ns, 0 failures).",
             [
-                "<b>BEQ Taken xuôi (c4–c5):</b> <code>SUBS R4,R1,R2</code> (5-5=0) đặt <code>Flags=0110 (Z=1)</code> giúp <code>BEQ</code> ở c5 bật <code>PCSrc=1</code> nhảy tới <code>0x20</code> (bỏ qua 2 lệnh bẫy).",
-                "<b>BEQ Not-Taken (c8):</b> Sau phép trừ 5-3=2 (<code>Z=0</code>), <code>BEQ</code> có <code>CondEx=0, PCSrc=0</code> đi tiếp tuần tự.",
-                "<b>Nhánh đa điều kiện (c10–c13):</b> Các lệnh <code>B</code> (c10), <code>BGE</code> (c11) và <code>BLT</code> (c13) đều đánh giá đúng cờ và nhảy đúng đích.",
-                "<b>Vòng lặp lùi BNE 3 lượt (c17–c26):</b> <code>BNE 0x50</code> nhảy lùi tại c17, c20 (<code>PCSrc=1</code>), thoát ở lượt 3 tại c23 (<code>Z=1 → CondEx=0, PCSrc=0</code>) và ghi <code>0xA4</code> vào <code>0xFC</code>.",
+                "<b>Nạp dữ liệu biên (c0–c7):</b> Đặt <code>R0=0</code> rồi 7 lệnh <code>LDR</code> nạp <code>0, INT_MAX (0x7FFFFFFF), INT_MIN (0x80000000), -1, 1, -5, 5</code> từ <code>dmem_init.dat</code>.",
+                "<b>Kiểm tra số 0, bằng nhau &amp; số âm (c8–c16):</b> <code>ADDS</code> (c8) và <code>SUBS R7,R7</code> (c11) cho <code>ALUResult=0</code> (<code>Z=1</code>); <code>SUBS</code> ở c16 (<code>1 - 2 = 0xFFFFFFFF</code>) bật cờ âm <code>Flags=1000 (N=1)</code>.",
+                "<b>Tràn có dấu V=1 (c18–c24):</b> <code>ADDS</code> ở c18 (<code>0x7FFFFFFF + 1 = 0x80000000</code>) đặt <code>ALUFlags=1001 (N=1, V=1)</code>; <code>SUBS</code> ở c20 (<code>0x80000000 - 1 = 0x7FFFFFFF</code>) và c23 đặt <code>ALUFlags=0011 (C=1, V=1)</code>.",
+                "<b>Cờ nhớ C=1 &amp; sentinel (c25–c30):</b> <code>ADDS</code> ở c25 (<code>0xFFFFFFFF + 1 = 0</code>) bật <code>ALUFlags=0110 (Z=1, C=1)</code>; <code>ADDS</code> ở c27 bật <code>C=1</code>; cuối cùng c30 <code>STR</code> ghi sentinel <code>0xA1</code> tại <code>0xFC</code>.",
+            ],
+        ),
+        (
+            "gui_logic.png",
+            "test_logic",
+            [0, 8, 9, 10, 11, 13, 15, 16, 17, 18, 27],
+            "Hình 4.3: Ảnh chụp Wave ModelSim GUI của test_logic (28 chu kỳ, t = 560–830 ns, 0 failures).",
+            [
+                "<b>Nạp mẫu bit chuẩn (c0–c7):</b> 7 lệnh <code>LDR</code> nạp <code>0x00000000, 0xFFFFFFFF, 0x55555555, 0xAAAAAAAA, 0x00000001, 0x80000000, 0x0F0F0F0F</code>.",
+                "<b>ANDS/ORRS với mẫu 0/FF &amp; 55/AA (c8–c11):</b> <code>ANDS</code> (c8, c10) trả <code>0x00000000</code> đặt <code>Flags=0100 (Z=1)</code>; <code>ORRS</code> (c9, c11) trả <code>0xFFFFFFFF</code> đặt <code>Flags=1000 (N=1)</code> và giữ nguyên <code>C=0, V=0</code>.",
+                "<b>Bit đơn &amp; hằng số Immediate (c12–c18):</b> <code>ANDS</code> (c13) lọc bit dấu <code>0x80000000</code> (<code>N=1</code>); <code>AND/ORR</code> immediate (c15–c16) trả <code>0x0000000F</code> và <code>0x0F0F0FFF</code>; <code>ANDS #0</code> (c17) đặt <code>Z=1</code> và <code>ORRS #0xAA</code> (c18) xóa <code>Z</code>.",
+                "<b>Lưu kết quả &amp; sentinel (c21–c27):</b> 5 lệnh <code>STR</code> ghi kết quả ra <code>DMEM[0x20..0x30]</code>, sau đó c27 ghi sentinel <code>0xA2</code> tại <code>0xFC</code>.",
             ],
         ),
         (
             "gui_memory.png",
             "test_memory",
             [1, 2, 7, 8, 12, 14, 15, 17, 19, 21],
-            "Hình 4.3: Ảnh chụp Wave ModelSim GUI của test_memory (22 chu kỳ, t = 860–1070 ns, 0 failures).",
+            "Hình 4.4: Ảnh chụp Wave ModelSim GUI của test_memory (22 chu kỳ, t = 860–1070 ns, 0 failures).",
             [
                 "<b>Đọc mẫu khởi tạo (c1–c4):</b> 4 lệnh <code>LDR</code> (870–900 ns) nạp chính xác <code>0x00000000, 0xCAFEBABE, 0x12345678, 0xDEADBEEF</code> từ <code>dmem_init.dat</code>.",
                 "<b>Ghi 4 địa chỉ DMEM (c7–c10):</b> 4 lệnh <code>STR</code> ghi dữ liệu xuống <code>0x10, 0x14, 0x20, 0x24</code> với <code>MemWrite=1</code>.",
@@ -1083,10 +1095,34 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
             ],
         ),
         (
+            "gui_branch.png",
+            "test_branch",
+            [4, 5, 8, 10, 11, 13, 17, 20, 23, 26],
+            "Hình 4.5: Ảnh chụp Wave ModelSim GUI của test_branch (27 chu kỳ, t = 1100–1360 ns, 0 failures).",
+            [
+                "<b>BEQ Taken xuôi (c4–c5):</b> <code>SUBS R4,R1,R2</code> (5-5=0) đặt <code>Flags=0110 (Z=1)</code> giúp <code>BEQ</code> ở c5 bật <code>PCSrc=1</code> nhảy tới <code>0x20</code> (bỏ qua 2 lệnh bẫy).",
+                "<b>BEQ Not-Taken (c8):</b> Sau phép trừ 5-3=2 (<code>Z=0</code>), <code>BEQ</code> có <code>CondEx=0, PCSrc=0</code> đi tiếp tuần tự.",
+                "<b>Nhánh đa điều kiện (c10–c13):</b> Các lệnh <code>B</code> (c10), <code>BGE</code> (c11) và <code>BLT</code> (c13) đều đánh giá đúng cờ và nhảy đúng đích.",
+                "<b>Vòng lặp lùi BNE 3 lượt (c17–c26):</b> <code>BNE 0x50</code> nhảy lùi tại c17, c20 (<code>PCSrc=1</code>), thoát ở lượt 3 tại c23 (<code>Z=1 → CondEx=0, PCSrc=0</code>) và ghi <code>0xA4</code> vào <code>0xFC</code>.",
+            ],
+        ),
+        (
+            "gui_integration.png",
+            "test_integration",
+            [0, 1, 3, 7, 8, 9, 10, 12, 13, 15, 18],
+            "Hình 4.6: Ảnh chụp Wave ModelSim GUI của test_integration (19 chu kỳ, t = 1390–1570 ns, 0 failures).",
+            [
+                "<b>Khởi tạo &amp; chuỗi DP (c0–c6):</b> <code>PC=0x00</code> chạy <code>SUB R0,R15,R15</code> đặt <code>R0=0</code>; chuỗi <code>LDR→LDR→ADD→SUB→AND→ORR</code> truyền dữ liệu liên tiếp (<code>RegWrite=1</code>).",
+                "<b>Ghi &amp; đọc lại RAW (c7–c8):</b> Tại c7 (1460 ns), <code>STR</code> bật <code>MemWrite=1</code> ghi <code>0x1E</code> vào <code>DMEM[0x10]</code>; ngay sau đó c8 <code>LDR</code> đọc lại <code>0x1E</code>.",
+                "<b>Nhánh BEQ (c9–c13):</b> <code>SUBS</code> ở c9 đặt <code>Flags=0010 (Z=0)</code> nên c10 <code>BEQ</code> có <code>PCSrc=0</code> (Not-Taken); <code>SUBS</code> ở c12 đặt <code>Flags=0110 (Z=1)</code> nên c13 <code>BEQ</code> bật <code>PCSrc=1</code> nhảy tới <code>0x3C</code> (tránh bẫy 0x38).",
+                "<b>Kết thúc (c15–c18):</b> Lệnh <code>B</code> tại c15 nhảy tới <code>0x48</code> và <code>STR</code> ghi sentinel <code>0xA5</code> tại <code>0xFC</code>.",
+            ],
+        ),
+        (
             "gui_reset_seq.png",
             "test_reset_seq",
             [0, 1, 2, 4, 7, 8, 9, 10, 12, 27],
-            "Hình 4.4: Ảnh chụp Wave ModelSim GUI của test_reset_seq (28 chu kỳ gồm 4 chu kỳ reset, t = 1580–1850 ns, 0 failures).",
+            "Hình 4.7: Ảnh chụp Wave ModelSim GUI của test_reset_seq (28 chu kỳ gồm 4 chu kỳ reset, t = 1580–1850 ns, 0 failures).",
             [
                 "<b>Startup Reset (c0–c1):</b> <code>reset=1</code> trong 2 chu kỳ (1580–1590 ns) giữ <code>PC=0x00</code> và <code>Flags=0000</code>.",
                 "<b>Thực thi 6 chu kỳ đầu (c2–c7):</b> Nhả reset, CPU chạy xong lệnh tại <code>PC=0x14</code> (khi đó <code>PC</code> tiến tới <code>0x18</code>, <code>Flags=1000</code> từ <code>SUBS</code> ở c4, <code>DMEM[0x00]=1</code> từ <code>STR</code> ở c7).",
@@ -1100,7 +1136,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         img_path = os.path.join(gui_wave_dir, fname)
         rows = ev["csv_by_test"].get(suite_key, [])
         block = [
-            scaled_image(img_path, CONTENT_W, 80 * mm),
+            scaled_image(img_path, CONTENT_W, 78 * mm),
             Paragraph(f"<i>{cap}</i>", styles["Caption"]),
         ]
         for b in desc_bullets:
@@ -1210,7 +1246,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         "<b>Môi trường kiểm chứng:</b> Hoàn thành phân tích lý thuyết, lập kế hoạch kiểm thử và xây dựng testbench phân tầng "
         "SystemVerilog thuần (<code>Driver – Monitor – Golden RefModel – Scoreboard – Coverage</code>) cho CPU ARMv4 Single-Cycle 7 lệnh cơ bản.",
         "<b>Kết quả mô phỏng ModelSim 2020.1:</b> Đạt <b>120/120 Unit Tests PASS</b> (<code>MEM[100]=7</code>) và <b>7/7 System Suites PASSED</b> "
-        "với <b>2.238/2.238 phép so sánh (FAIL = 0)</b>, kèm 4 giản đồ sóng ModelSim GUI thực tế và bảng giá trị Hex từng chu kỳ.",
+        "với <b>2.238/2.238 phép so sánh (FAIL = 0)</b>, kèm đủ 7 giản đồ sóng ModelSim GUI thực tế và bảng giá trị Hex từng chu kỳ.",
         "<b>Coverage &amp; Mutation Testing:</b> Đạt <b>33/33 tiêu chí Functional Coverage (100.0%)</b> và bắt gọn <b>3/3 lỗi đột biến KILLED</b>.",
     ], styles)
 

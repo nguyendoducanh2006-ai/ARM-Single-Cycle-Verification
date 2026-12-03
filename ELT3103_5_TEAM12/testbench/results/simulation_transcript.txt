@@ -1,6 +1,6 @@
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 09:09:54 on Dec 03,2026
-# vlog -sv -work work project/single_cycle_arm_ch7.sv project/imem.sv project/dmem.sv project/top.sv 
+# Start time: 09:44:29 on Dec 03,2026
+# vlog -reportprogress 300 -sv -work work project/single_cycle_arm_ch7.sv project/imem.sv project/dmem.sv project/top.sv 
 # -- Compiling module arm
 # -- Compiling module controller
 # -- Compiling module decoder
@@ -20,11 +20,11 @@
 # 
 # Top level modules:
 # 	top
-# End time: 09:09:54 on Dec 03,2026, Elapsed time: 0:00:00
+# End time: 09:44:29 on Dec 03,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 09:09:54 on Dec 03,2026
-# vlog -sv -work work testbench/testbench_arm_control.sv testbench/driver.sv testbench/monitor.sv testbench/reference_model.sv testbench/scoreboard.sv testbench/coverage.sv testbench/tb_top.sv 
+# Start time: 09:44:29 on Dec 03,2026
+# vlog -reportprogress 300 -sv -work work testbench/testbench_arm_control.sv testbench/driver.sv testbench/monitor.sv testbench/reference_model.sv testbench/scoreboard.sv testbench/coverage.sv testbench/tb_top.sv 
 # -- Compiling module testbench_arm_control
 # -- Compiling module driver
 # -- Compiling module monitor
@@ -36,10 +36,10 @@
 # Top level modules:
 # 	testbench_arm_control
 # 	tb_top
-# End time: 09:09:54 on Dec 03,2026, Elapsed time: 0:00:00
+# End time: 09:44:29 on Dec 03,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vsim -voptargs="+acc" -L ../work ../work.testbench_arm_control "+AUTO_FINISH" -wlf ../testbench/results/waveforms/control_unit.wlf 
-# Start time: 09:09:55 on Dec 03,2026
+# Start time: 09:44:29 on Dec 03,2026
 # Loading sv_std.std
 # Loading ../work.testbench_arm_control
 # Loading ../work.top
@@ -202,14 +202,13 @@
 # [CPU] t=200000 PC=00000058 Instr=e5802064 ALU=00000064 RegWrite=0 MemWrite=1
 # [STORE] address=100 (0x00000064), data=7 (0x00000007)
 # [PASS] FULL CPU PROGRAM: MEM[100] = 7
-# ** Note: $finish    : D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv(373)
+# ** Note: $finish    : D:/TKS_PROJECT/ELT3103_5_TEAM12/testbench/testbench_arm_control.sv(373)
 #    Time: 200 ns  Iteration: 1  Instance: /testbench_arm_control
-# Break in NamedBeginStat CHECK_CPU_STORES at D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv line 373
-# Stopped at D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv line 373
-# End time: 09:09:55 on Dec 03,2026, Elapsed time: 0:00:00
+# Break in NamedBeginStat CHECK_CPU_STORES at D:/TKS_PROJECT/ELT3103_5_TEAM12/testbench/testbench_arm_control.sv line 373
+# End time: 09:44:34 on Dec 03,2026, Elapsed time: 0:00:05
 # Errors: 0, Warnings: 0
 # vsim -voptargs="+acc" -lib work work.tb_top -wlf testbench/results/waveforms/vsim.wlf 
-# Start time: 09:09:55 on Dec 03,2026
+# Start time: 09:44:35 on Dec 03,2026
 # Loading sv_std.std
 # Loading work.tb_top
 # Loading work.top
@@ -270,7 +269,11 @@
 # ** Note: $finish    : testbench/tb_top.sv(357)
 #    Time: 1856 ns  Iteration: 0  Instance: /tb_top
 # Break in Module tb_top at testbench/tb_top.sv line 357
-# Stopped at testbench/tb_top.sv line 357
-# End time: 09:09:55 on Dec 03,2026, Elapsed time: 0:00:00
+wave zoom range 15ns 205ns
+# {15 ns} {205 ns}
+wave zoom range 225ns 535ns
+# {225 ns} {535 ns}
+wave zoom range 555ns 835ns
+# {555 ns} {835 ns}
+# End time: 09:49:36 on Dec 03,2026, Elapsed time: 0:05:01
 # Errors: 0, Warnings: 1
-#  quit -f
