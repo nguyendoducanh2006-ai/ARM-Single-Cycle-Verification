@@ -1252,20 +1252,26 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
 
     story.append(Paragraph("6.2. Hướng dẫn tái lập mô phỏng từ đầu", styles["H2"]))
     repro_cmd = "\n".join([
-        "# 1. Chế độ Batch CLI (PowerShell / CMD — chạy tự động toàn bộ Unit + 7 Suites):",
+        f"# 1. Chế độ Batch CLI — Chạy trong Windows PowerShell / CMD (từ thư mục chứa {folder_name}/):",
         f"cd {folder_name}",
         "vsim -c -do \"do run.do; quit -f\"",
         "",
-        "# 2. Chế độ ModelSim GUI (xem dạng sóng trực quan):",
-        f"#    Mở ModelSim -> File -> Change Directory -> chọn thư mục {folder_name}/",
-        "#    Sau đó gõ trong cửa sổ Transcript:",
+        "# 2. Chế độ ModelSim GUI — Chạy trong cửa sổ Transcript (phía dưới cùng của ModelSim):",
+        f"#    Bước 1: Mở ModelSim -> File -> Change Directory -> chọn thư mục {folder_name}/",
+        "#    Bước 2: Gõ lệnh sau tại dấu nhắc ModelSim> trong cửa sổ Transcript:",
         "do run.do",
         "",
-        f"# 3. Mở lại waveform đã lưu mà không cần chạy lại mô phỏng (từ {folder_name}/):",
+        f"# 3. Mở lại waveform đã lưu — Chạy trong PowerShell / CMD (đứng bên trong {folder_name}/):",
         "vsim -view testbench/results/waveforms/vsim.wlf",
+        "#    (Hoặc trong ModelSim GUI: File -> Open -> chọn testbench/results/waveforms/vsim.wlf)",
     ])
     story.append(make_code_box(repro_cmd, styles))
-    story.append(Spacer(1, 5 * mm))
+    story.append(Spacer(1, 2.5 * mm))
+    add_bullets(story, [
+        "<b>Lưu ý biến môi trường PATH:</b> Các lệnh <code>vsim</code> ở Mục 1 và Mục 3 chạy trên PowerShell/CMD yêu cầu "
+        "thư mục <code>win32aloem</code> của ModelSim đã được thêm vào <code>PATH</code> của Windows.",
+    ], styles)
+    story.append(Spacer(1, 3 * mm))
 
     story.append(Paragraph("TÀI LIỆU THAM KHẢO", styles["H1"]))
     refs = [
