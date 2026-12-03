@@ -541,7 +541,7 @@ def draw_cover_page(canvas, doc):
     canvas.setFont("Arial-Italic", 8.0)
     canvas.setFillColor(MUTED)
     canvas.drawCentredString(PAGE_W / 2, 16.5 * mm,
-                             "Hà Nội – Tháng 12/2026 • Báo cáo tổng hợp từ nguồn CLASS.TEAM & ARM_SingleCycle_Quartus")
+                             "Hà Nội – Tháng 12/2026 • Báo cáo Kiểm chứng Thiết kế – Gói nộp bài CLASS.TEAM")
     canvas.restoreState()
 
 
@@ -618,13 +618,13 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph(f"HỌC PHẦN: {escape(course.upper())}", styles["CoverCourse"]))
     story.append(Spacer(1, 8 * mm))
     story.append(Paragraph(
-        "BÁO CÁO ĐỒ ÁN HỌC PHẦN<br/>THIẾT KẾ MÔI TRƯỜNG KIỂM CHỨNG (DESIGN VERIFICATION)<br/>VÀ TỔNG HỢP PHẦN CỨNG",
+        "BÁO CÁO ĐỒ ÁN HỌC PHẦN<br/>THIẾT KẾ MÔI TRƯỜNG KIỂM CHỨNG (DESIGN VERIFICATION)",
         styles["CoverTitle"],
     ))
     story.append(Paragraph(
         "BỘ XỬ LÝ ARM SINGLE-CYCLE 7 LỆNH CƠ BẢN<br/>"
         "<font size='9.5'>SystemVerilog Verification Environment • Golden Reference Model &amp; Scoreboard<br/>"
-        "ModelSim Intel FPGA Edition 2020.1 • Intel Quartus Prime 20.1 Lite (Cyclone V)</font>",
+        "ModelSim Intel FPGA Edition 2020.1 (tương thích 10.5b)</font>",
         styles["CoverSub"],
     ))
     story.append(Spacer(1, 8 * mm))
@@ -635,7 +635,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         ["Giảng viên hướng dẫn", escape(instructor)],
         ["Sinh viên thực hiện", escape(student_name)],
         ["Mã số sinh viên", escape(student_id)],
-        ["Công cụ mô phỏng & tổng hợp", "ModelSim Intel FPGA 2020.1 & Intel Quartus Prime 20.1 Lite"],
+        ["Công cụ mô phỏng", "ModelSim Intel FPGA Edition 2020.1 (SystemVerilog thuần)"],
         ["Tài liệu nền tảng", "Harris & Harris – Digital Design and Computer Architecture (ARM Ed.), Ch. 5–7"],
         ["Ngày hoàn thành", escape(report_date)],
     ]
@@ -643,12 +643,11 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Spacer(1, 8 * mm))
 
     story.append(make_callout(
-        "TÓM TẮT KẾT QUẢ KIỂM CHỨNG &amp; TỔNG HỢP THỰC TẾ",
+        "TÓM TẮT KẾT QUẢ KIỂM CHỨNG THỰC TẾ",
         "• <b>Unit Tests (testbench_arm_control.sv):</b> PASS = 120, FAIL = 0 | Full CPU Textbook (MEM[100]=7): <b>PASS</b><br/>"
         "• <b>System Suites (tb_top.sv):</b> 7/7 bộ test PASSED (170 active + 4 reset cycles) | <b>2.238 / 2.238 checks (FAIL = 0)</b><br/>"
         "• <b>Functional Coverage (coverage_summary.txt):</b> 33/33 tiêu chí đạt <b>[MET] (100.0%)</b> trên 5 hạng mục<br/>"
-        "• <b>Mutation Testing (Slide 34):</b> 3/3 lỗi đột biến chèn thử bị bắt <b>KILLED (100.0%)</b><br/>"
-        "• <b>Quartus Prime 20.1 (Cyclone V 5CSEMA5F31C6):</b> 1.741 ALMs (ước lượng), 1.448 ALUTs, 2.307 Registers, 67 Pins",
+        "• <b>Mutation Testing (Slide 34):</b> 3/3 lỗi đột biến chèn thử bị bắt <b>KILLED (100.0%)</b>",
         styles, bg=PASS_BG, border_col=PASS_FG,
     ))
 
@@ -670,8 +669,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     add_bullets(story, [
         "<b>Mục tiêu &amp; DUT:</b> Bộ xử lý <b>ARMv4 Single-Cycle 32-bit</b> hỗ trợ 7 lệnh cơ bản "
         "(<code>ADD, SUB, AND, ORR, LDR, STR, B/BEQ</code>) theo giáo trình <i>Harris &amp; Harris</i> (Chương 5–7).",
-        "<b>Công cụ thực hiện:</b> Mô phỏng RTL trên <b>ModelSim Intel FPGA 2020.1</b>; tổng hợp phần cứng "
-        "trên <b>Intel Quartus Prime 20.1 Lite</b> (Cyclone V).",
+        "<b>Công cụ thực hiện:</b> Mô phỏng RTL và kiểm chứng tự động trên <b>ModelSim Intel FPGA 2020.1</b> (tương thích 10.5b).",
         "<b>Unit Verification (<code>testbench_arm_control.sv</code>):</b> Kiểm chứng độc lập <code>decoder</code>, "
         "<code>condcheck</code> (15 mã Cond), <code>controller</code> và chương trình giáo trình (<code>memfile.dat</code>, "
         "<code>MEM[100]=7</code>) → đạt <b>120/120 PASS (FAIL = 0)</b>.",
@@ -679,9 +677,8 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         "(<code>Driver – Monitor – Golden Reference Model – Scoreboard – Coverage Tracker</code>) chạy 7 bộ test → "
         "biên dịch sạch <b>0 Errors, 0 Warnings</b>, đạt <b>7/7 Suites PASSED</b> (170 active + 4 reset cycles) "
         "và <b>2.238/2.238 checks (FAIL = 0)</b>.",
-        "<b>Coverage, Mutation &amp; Quartus:</b> Functional Coverage đạt <b>33/33 [MET] (100.0%)</b>; "
-        "Mutation Testing đạt <b>3/3 KILLED</b>; tổng hợp Quartus trên Cyclone V đạt <b>1.741 ALMs</b>, "
-        "<b>1.448 ALUTs</b>, <b>2.307 registers</b>.",
+        "<b>Coverage &amp; Mutation Testing:</b> Functional Coverage đạt <b>33/33 [MET] (100.0%)</b>; "
+        "Mutation Testing đạt <b>3/3 KILLED (100.0%)</b>.",
     ], styles)
 
     # ==================== CHƯƠNG 1 ====================
@@ -697,7 +694,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         "<b>Luồng Input–Control–Output:</b> Chi tiết hóa xử lý cho các nhóm lệnh Data-Processing, Memory và Branch/Conditional Execution.",
         "<b>Kế hoạch kiểm thử:</b> Lập Verification Plan truy vết đầy đủ từ đặc tả tập lệnh tới Unit Tests, 7 System Suites và 33 tiêu chí Coverage.",
         "<b>Kiểm chứng tự động:</b> Xây dựng testbench phân tầng SystemVerilog thuần tự động qua <code>run.do</code>, đối chiếu log, waveform và Mutation Testing.",
-        "<b>Tổng hợp phần cứng:</b> Tổng hợp trên Intel Quartus Prime 20.1 (<code>ARM_SingleCycle_Quartus</code>), tổng kết phát hiện kỹ thuật và cải tiến.",
+        "<b>Đánh giá &amp; cải tiến:</b> Tổng kết các phát hiện kỹ thuật trong RTL, giới hạn hiện tại và đề xuất hướng mở rộng kiến trúc.",
     ], styles)
 
     story.append(Paragraph("1.2. Cơ sở lý thuyết nền tảng (Chương 5, 6, 7 Harris &amp; Harris)", styles["H2"]))
@@ -749,7 +746,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     if os.path.isfile(rtl_img):
         story.append(KeepTogether([
             scaled_image(rtl_img, CONTENT_W, 95 * mm),
-            Paragraph("<i>Hình 1.1: Ảnh chụp sơ đồ phần cứng RTL Viewer từ Intel Quartus Prime 20.1 (top = arm + imem + dmem).</i>", styles["Caption"]),
+            Paragraph("<i>Hình 1.1: Sơ đồ khối phần cứng RTL Viewer của module đỉnh top = arm + imem + dmem.</i>", styles["Caption"]),
         ]))
     else:
         story.append(KeepTogether([
@@ -976,7 +973,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     ], styles)
 
     # ==================== CHƯƠNG 4 ====================
-    story.append(Paragraph("CHƯƠNG 4: KẾT QUẢ MÔ PHỎNG, WAVEFORM, COVERAGE &amp; QUARTUS", styles["H1"]))
+    story.append(Paragraph("CHƯƠNG 4: KẾT QUẢ MÔ PHỎNG, WAVEFORM &amp; COVERAGE", styles["H1"]))
 
     story.append(Paragraph("4.1. Tổng hợp kết quả PASS/FAIL từ ModelSim 2020.1", styles["H2"]))
     add_bullets(story, [
@@ -1136,41 +1133,6 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     ))
     story.append(Paragraph("<i>Bảng 4.2: Thống kê Functional Coverage thực tế từ coverage_summary.txt.</i>", styles["Caption"]))
 
-    story.append(Paragraph("4.5. Kết quả tổng hợp phần cứng trên Intel Quartus Prime 20.1", styles["H2"]))
-    add_bullets(story, [
-        "<b>Cấu hình Project:</b> Thư mục <code>ARM_SingleCycle_Quartus/</code> chứa project <code>arm_single_cycle.qpf</code> "
-        "với ràng buộc clock 10 ns / 100 MHz trong <code>arm_single_cycle.sdc</code>.",
-        "<b>Thiết bị đích &amp; Top Entity:</b> Nhắm vào FPGA <b>Cyclone V (5CSEMA5F31C6 – DE1-SoC)</b> với Top-Level Entity là <code>top</code>.",
-    ], styles)
-    story.append(make_table(
-        ["Thông số tổng hợp", "Giá trị thực tế", "Ghi chú kỹ thuật (Quartus Prime 20.1.0 Build 711 SJ Lite)"],
-        [
-            ["Analysis &amp; Synthesis Status", "Successful (00:00:37)", "Biên dịch sạch từ rtl/*.sv với chuẩn SystemVerilog_2005 (0 errors)."],
-            ["Target Device / Top Entity", "Cyclone V (5CSEMA5F31C6) / top", "Hỗ trợ NativeLink ModelSim-Altera và University Waveform.vwf."],
-            ["Logic utilization (ALMs ước lượng)", "1.741 ALMs", "Tổ hợp giải mã, ALU, mux và logic đọc RAM bất đồng bộ."],
-            ["Combinational ALUT usage", "1.448 ALUTs", "Trong đó arm dùng 630 ALUTs (controller: 17, datapath: 613)."],
-            ["Dedicated logic registers", "2.307 registers", "arm: 259 registers (PC+Flags+các thanh ghi được ghi bởi memfile.dat*); phần còn lại do dmem 64x32 đọc tổ hợp."],
-            ["I/O pins / Block Memory / DSP", "67 pins / 0 / 0", "Do dmem đọc bất đồng bộ nên Quartus tổng hợp thành FF thay vì M10K."],
-        ],
-        [46 * mm, 38 * mm, CONTENT_W - 84 * mm], styles,
-    ))
-    story.append(Paragraph(
-        "<i>Bảng 4.3: Kết quả Analysis &amp; Synthesis trên Quartus Prime 20.1 (arm_single_cycle.map.rpt). "
-        "*Lý giải 259 registers của arm: Trên lý thuyết 15x32 + 32 + 4 = 516 FFs, nhưng vì imem nạp cứng memfile.dat chỉ ghi vào một phần thanh ghi "
-        "(R0, R2, R3, R4, R5, R7, R8) nên Quartus tự động tối ưu loại bỏ các thanh ghi không sử dụng.</i>",
-        styles["Caption"],
-    ))
-    for qimg_name, qcap in [
-        ("quartus_summary.png", "Ảnh chụp Analysis & Synthesis Summary trên Intel Quartus Prime 20.1."),
-        ("quartus_vwf.png", "Ảnh chụp mô phỏng dạng sóng chức năng Waveform.vwf trên Intel Quartus Prime 20.1."),
-    ]:
-        qimg_path = os.path.join(gui_wave_dir, qimg_name)
-        if os.path.isfile(qimg_path):
-            story.append(KeepTogether([
-                scaled_image(qimg_path, CONTENT_W, 85 * mm),
-                Paragraph(f"<i>{qcap}</i>", styles["Caption"]),
-            ]))
-
     # ==================== CHƯƠNG 5 ====================
     story.append(Paragraph("CHƯƠNG 5: PHÁT HIỆN KỸ THUẬT, LỖI ĐÃ XỬ LÝ, MUTATION TESTING &amp; CẢI TIẾN", styles["H1"]))
 
@@ -1203,8 +1165,6 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         "script khắc phục bằng dò trực tiếp <code>project/single_cycle_arm_ch7.sv</code> và bọc <code>add wave</code> trong <code>if {![batch_mode]}</code>.",
         "<b>Cảnh báo <code>vsim-7</code> của <code>imem.sv</code> lúc <code>t = 0 ps</code>:</b> <code>imem.sv</code> đọc <code>memfile.dat</code> trước khi "
         "<code>driver.load_and_reset()</code> nạp <code>program.dat</code>; cảnh báo này vô hại vì bộ nhớ được ghi đè sạch trước reset.",
-        "<b>Đồng bộ NativeLink Quartus:</b> Sao chép <code>memfile.dat</code> vào cả thư mục gốc và <code>simulation/modelsim/</code> "
-        "để RTL Simulation và gate-level <code>arm_single_cycle.vo</code> với <code>Waveform.vwf</code> chạy ngay không lỗi thiếu file.",
     ], styles)
 
     story.append(Paragraph("5.5. Thực nghiệm chèn lỗi có chủ đích (Mutation Testing — theo Slide 34 ARM_Build 2.pdf)", styles["H2"]))
@@ -1234,7 +1194,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         ["Giới hạn hiện tại", "Ảnh hưởng thực tế", "Hướng cải tiến đề xuất"],
         [
             ["Chỉ hỗ trợ 7 nhóm lệnh cơ bản.", "Thiếu CMP, MOV, barrel shifter cho Rm, BL/BX, LDRB/STRB.", "Mở rộng ALU Decoder &amp; NoWrite (Bảng 7.4 Harris); thêm shifter, hỗ trợ BL."],
-            ["imem &amp; dmem giới hạn 64 từ, đọc tổ hợp.", "Chương trình &gt;64 lệnh bị cắt địa chỉ; tốn 2.307 FF trên FPGA.", "Tăng dung lượng, dùng Memory-Mapped I/O hoặc RAM IP map vào M10K."],
+            ["imem &amp; dmem giới hạn 64 từ, đọc tổ hợp.", "Chương trình &gt;64 lệnh bị cắt địa chỉ; vùng nhớ dữ liệu giới hạn trong 0x00..0xFC.", "Tăng dung lượng bộ nhớ lệnh/dữ liệu và bổ sung Memory-Mapped I/O."],
             ["Kiến trúc Single-Cycle (CPI=1, T_c1 lớn).", "Tần số tối đa bị bó hẹp bởi critical path của LDR.", "Nâng cấp sang Multicycle (Mục 7.4) hoặc 5-stage Pipelined (Mục 7.5)."],
             ["Directed Tests do giới hạn Starter Edition.", "Chưa tự động sinh tổ hợp ngẫu nhiên hàng nghìn chu kỳ.", "Xây dựng Constrained-Random Generator bằng Python hoặc SVA trên QuestaSim."],
         ],
@@ -1252,21 +1212,21 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         "<b>Kết quả mô phỏng ModelSim 2020.1:</b> Đạt <b>120/120 Unit Tests PASS</b> (<code>MEM[100]=7</code>) và <b>7/7 System Suites PASSED</b> "
         "với <b>2.238/2.238 phép so sánh (FAIL = 0)</b>, kèm 4 giản đồ sóng ModelSim GUI thực tế và bảng giá trị Hex từng chu kỳ.",
         "<b>Coverage &amp; Mutation Testing:</b> Đạt <b>33/33 tiêu chí Functional Coverage (100.0%)</b> và bắt gọn <b>3/3 lỗi đột biến KILLED</b>.",
-        "<b>Tổng hợp Intel Quartus Prime 20.1:</b> Tổng hợp thành công trên FPGA Cyclone V với <b>1.741 ALMs</b>, <b>1.448 ALUTs</b> và <b>2.307 registers</b>.",
     ], styles)
 
     story.append(Paragraph("6.2. Hướng dẫn tái lập mô phỏng từ đầu", styles["H2"]))
     repro_cmd = "\n".join([
-        "# 1. Chạy toàn bộ Unit + 7 System Suites trên ModelSim (từ thư mục CLASS.TEAM/):",
-        "vsim -c -do \"do run.do; quit -f\"   # Chế độ Batch CLI",
-        "do run.do                           # Chế độ ModelSim GUI",
+        "# 1. Chế độ Batch CLI (PowerShell / CMD — chạy tự động toàn bộ Unit + 7 Suites):",
+        "cd CLASS.TEAM",
+        "vsim -c -do \"do run.do; quit -f\"",
         "",
-        "# 2. Chạy kiểm chứng lại độ nhạy bắt lỗi (Mutation Testing 3 lỗi):",
-        "python report_tools/run_mutation_tests.py",
+        "# 2. Chế độ ModelSim GUI (xem dạng sóng trực quan):",
+        "#    Mở ModelSim -> File -> Change Directory -> chọn thư mục CLASS.TEAM/",
+        "#    Sau đó gõ trong cửa sổ Transcript:",
+        "do run.do",
         "",
-        "# 3. Chạy lại từ thư mục Intel Quartus Prime 20.1 (ARM_SingleCycle_Quartus/):",
-        "#    Mở arm_single_cycle.qpf -> Analysis & Synthesis (Ctrl+K) -> RTL Simulation / Waveform.vwf",
-        "vsim -c -do \"do run_modelsim.do; quit -f\"",
+        "# 3. Mở lại waveform đã lưu mà không cần chạy lại mô phỏng (từ CLASS.TEAM/):",
+        "vsim -view testbench/results/waveforms/vsim.wlf",
     ])
     story.append(make_code_box(repro_cmd, styles))
     story.append(Spacer(1, 5 * mm))

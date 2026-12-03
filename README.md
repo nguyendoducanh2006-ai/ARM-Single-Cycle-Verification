@@ -31,7 +31,7 @@ TKS_PROJECT/
 │   │   ├── tests/                      # 7 bộ kịch bản kiểm thử (.asm, .dat, dmem_init.dat)
 │   │   └── results/                    # Log PASS/FAIL, coverage_summary.txt, CSV & waveform (.wlf, .png)
 │   ├── run.do                          # Script chạy tự động toàn bộ Unit Tests + 7 Test Suites trên ModelSim
-│   └── NguyenDoDucAnh.pdf              # Báo cáo tổng kết đồ án (17 trang tiếng Việt kèm ảnh ModelSim GUI thật)
+│   └── NguyenDoDucAnh.pdf              # Báo cáo tổng kết đồ án (16 trang tiếng Việt kèm ảnh ModelSim GUI thật)
 ├── ARM_SingleCycle_Quartus/            # Project Intel Quartus Prime 20.1 độc lập (Cyclone V, SDC, VWF, NativeLink)
 ├── report_tools/                       # Công cụ chỉnh sửa thông tin cá nhân & tự động xuất PDF/ZIP + kiểm tra mã máy
 │   ├── config.json                     # Cấu hình tên lớp, nhóm, họ tên SV, MSSV, GVHD
