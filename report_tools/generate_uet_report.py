@@ -168,6 +168,14 @@ def build_styles():
         "CodeBlock", fontName="Consolas", fontSize=7.3, leading=10.0,
         textColor=colors.HexColor("#0F172A"), alignment=TA_LEFT,
     )
+    s["CmdTitle"] = ParagraphStyle(
+        "CmdTitle", fontName="Arial", fontSize=8.6, leading=12.0,
+        textColor=colors.HexColor("#1E293B"), alignment=TA_LEFT,
+    )
+    s["CmdHighlight"] = ParagraphStyle(
+        "CmdHighlight", fontName="Consolas-Bold", fontSize=8.8, leading=13.0,
+        textColor=NAVY, alignment=TA_CENTER,
+    )
     s["Caption"] = ParagraphStyle(
         "Caption", fontName="Arial-Italic", fontSize=8.2, leading=11,
         textColor=MUTED, alignment=TA_CENTER, spaceBefore=2, spaceAfter=6,
@@ -238,6 +246,32 @@ def make_code_box(text: str, styles, max_lines=None):
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ("LEFTPADDING", (0, 0), (-1, -1), 7),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    return tbl
+
+
+def make_command_card(step_title_html: str, cmd_lines, styles):
+    cmd_html = "<br/>".join(escape(ln) for ln in cmd_lines)
+    tbl = Table(
+        [
+            [Paragraph(step_title_html, styles["CmdTitle"])],
+            [Paragraph(cmd_html, styles["CmdHighlight"])],
+        ],
+        colWidths=[CONTENT_W],
+    )
+    tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), ROW_ALT),
+        ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#E0F2FE")),
+        ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#93C5FD")),
+        ("LINEBELOW", (0, 0), (-1, 0), 0.5, BORDER),
+        ("LINEBEFORE", (0, 0), (0, -1), 3.0, BLUE),
+        ("ALIGN", (0, 1), (-1, 1), "CENTER"),
+        ("TOPPADDING", (0, 0), (-1, 0), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 4),
+        ("TOPPADDING", (0, 1), (-1, 1), 5),
+        ("BOTTOMPADDING", (0, 1), (-1, 1), 5.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
     ]))
     return tbl
 
@@ -1251,27 +1285,28 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     ], styles)
 
     story.append(Paragraph("6.2. Hướng dẫn tái lập mô phỏng từ đầu", styles["H2"]))
-    repro_cmd = "\n".join([
-        f"# 1. Chế độ Batch CLI — Chạy trong Windows PowerShell / CMD (từ thư mục chứa {folder_name}/):",
-        f"cd {folder_name}",
-        "vsim -c -do \"do run.do; quit -f\"",
-        "",
-        "# 2. Chế độ ModelSim GUI — Chạy trong cửa sổ Transcript (phía dưới cùng của ModelSim):",
-        f"#    Bước 1: Mở ModelSim -> File -> Change Directory -> chọn thư mục {folder_name}/",
-        "#    Bước 2: Gõ lệnh sau tại dấu nhắc ModelSim> trong cửa sổ Transcript:",
-        "do run.do",
-        "",
-        f"# 3. Mở lại waveform đã lưu — Chạy trong PowerShell / CMD (đứng bên trong {folder_name}/):",
-        "vsim -view testbench/results/waveforms/vsim.wlf",
-        "#    (Hoặc trong ModelSim GUI: File -> Open -> chọn testbench/results/waveforms/vsim.wlf)",
-    ])
-    story.append(make_code_box(repro_cmd, styles))
-    story.append(Spacer(1, 2.5 * mm))
+    cmd_cards = [
+        (
+            f"<b>1. Chế độ Batch CLI</b> — Chạy trong <b>Windows PowerShell / CMD</b> (từ thư mục chứa <code>{folder_name}/</code>):",
+            [f"cd {folder_name}", "vsim -c -do \"do run.do; quit -f\""],
+        ),
+        (
+            f"<b>2. Chế độ ModelSim GUI</b> — Mở ModelSim → <i>File → Change Directory</i> chọn <code>{folder_name}/</code>, gõ tại dấu nhắc <code>ModelSim&gt;</code> trong cửa sổ <b>Transcript</b>:",
+            ["do run.do"],
+        ),
+        (
+            f"<b>3. Mở lại waveform đã lưu</b> — Chạy trong <b>PowerShell / CMD</b> (đứng trong <code>{folder_name}/</code>) hoặc chọn <i>File → Open</i> trong ModelSim GUI:",
+            ["vsim -view testbench/results/waveforms/vsim.wlf"],
+        ),
+    ]
+    for title_html, cmd_lines in cmd_cards:
+        story.append(make_command_card(title_html, cmd_lines, styles))
+        story.append(Spacer(1, 2.2 * mm))
     add_bullets(story, [
         "<b>Lưu ý biến môi trường PATH:</b> Các lệnh <code>vsim</code> ở Mục 1 và Mục 3 chạy trên PowerShell/CMD yêu cầu "
         "thư mục <code>win32aloem</code> của ModelSim đã được thêm vào <code>PATH</code> của Windows.",
     ], styles)
-    story.append(Spacer(1, 3 * mm))
+    story.append(Spacer(1, 2.5 * mm))
 
     story.append(Paragraph("TÀI LIỆU THAM KHẢO", styles["H1"]))
     refs = [
