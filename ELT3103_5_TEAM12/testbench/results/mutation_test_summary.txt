@@ -1,5 +1,5 @@
 ============================================================================
-ARM SINGLE-CYCLE MUTATION TESTING SUMMARY (SLIDE 34 - MODELSIM VERIFIED)
+ARM SINGLE-CYCLE MUTATION TESTING SUMMARY (MODELSIM VERIFIED)
 ============================================================================
 
 [M1_SUB_AS_ADD] Đổi ALUControl của SUB thành ADD (2'b01 -> 2'b00)
