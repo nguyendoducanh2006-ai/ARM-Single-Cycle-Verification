@@ -11,7 +11,7 @@ Công cụ hỗ trợ:
 1. CHẾ ĐỘ BATCH MODE (KHUYÊN DÙNG ĐỂ KIỂM CHỨNG TỰ ĐỘNG)
 --------------------------------------------------------------------------------
 Mở terminal (PowerShell / CMD) tại thư mục nộp bài:
-    cd <duong-dan>\CLASS.TEAM
+    cd <duong-dan>\ELT3103_5_TEAM12
 
 Chạy lệnh:
     vsim -c -do "do run.do; quit -f"
@@ -29,8 +29,8 @@ Một lệnh duy nhất này sẽ tự động thực hiện:
 2. CHẾ ĐỘ GUI MODE (XEM DẠNG SÓNG WAVEFORM TRỰC QUAN)
 --------------------------------------------------------------------------------
   1) Mở phần mềm ModelSim Intel FPGA Starter Edition.
-  2) Chọn File -> Change Directory -> trỏ tới thư mục `<duong-dan>\CLASS.TEAM`
-     (hoặc gõ trong cửa sổ Transcript: `do <duong-dan>/CLASS.TEAM/run.do`).
+  2) Chọn File -> Change Directory -> trỏ tới thư mục `<duong-dan>\ELT3103_5_TEAM12`
+     (hoặc gõ trong cửa sổ Transcript: `do <duong-dan>/ELT3103_5_TEAM12/run.do`).
   3) Ở chế độ GUI, `run.do` tự động chia sẵn các nhóm tín hiệu trên cửa sổ Wave
      (Clock_Reset, PC_Instr, Control, ALU, RegWrite, Memory) và giữ nguyên phiên
      mô phỏng sau khi chạy xong để bạn phóng to và kiểm tra waveform `vsim.wlf`.

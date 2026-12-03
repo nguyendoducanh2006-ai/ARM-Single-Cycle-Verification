@@ -16,7 +16,7 @@ nhưng vẫn đạt độ chặt chẽ tự kiểm tra (self-checking) tương �
 
 2. CẤU TRÚC THƯ MỤC
 --------------------------------------------------------------------------------
-CLASS.TEAM/
+ELT3103_5_TEAM12/
   run.do                         Script biên dịch & chạy mô phỏng tổng (unit + full suites)
   project/                       Mã nguồn RTL và memfile.dat theo giáo trình
     single_cycle_arm_ch7.sv      CPU ARM (arm, controller, decoder, condlogic,

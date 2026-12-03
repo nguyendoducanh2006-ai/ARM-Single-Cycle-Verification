@@ -1,7 +1,8 @@
 {
   "_comment_edit_guide": "Chỉnh sửa các trường thông tin cá nhân bên dưới rồi chạy `powershell -ExecutionPolicy Bypass -File D:\\TKS_PROJECT\\report_tools\\rebuild_submission.ps1` để tự động cập nhật PDF báo cáo và file ZIP nộp bài.",
-  "class_name": "CLASS",
-  "team_name": "TEAM",
+  "folder_name": "ELT3103_5_TEAM12",
+  "class_name": "ELT3103_5",
+  "team_name": "TEAM12",
   "student_name": "Nguyễn Đỗ Đức Anh",
   "student_id": "24020383",
   "team_members": [
@@ -12,5 +13,5 @@
   "university": "Trường Đại học Công nghệ – ĐHQGHN (UET)",
   "date": "Hà Nội, ngày 01 tháng 12 năm 2026",
   "output_pdf_filename": "NguyenDoDucAnh.pdf",
-  "output_zip_filename": "CLASS.TEAM.zip"
+  "output_zip_filename": "ELT3103_5_TEAM12.zip"
 }

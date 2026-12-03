@@ -530,7 +530,7 @@ class UETDocTemplate(BaseDocTemplate):
                 self.notify("TOCEntry", (1, text, self.page))
 
 
-def draw_cover_page(canvas, doc):
+def draw_cover_page(canvas, doc, cfg):
     canvas.saveState()
     canvas.setStrokeColor(NAVY)
     canvas.setLineWidth(1.5)
@@ -540,8 +540,9 @@ def draw_cover_page(canvas, doc):
     canvas.rect(14 * mm, 14 * mm, PAGE_W - 28 * mm, PAGE_H - 28 * mm)
     canvas.setFont("Arial-Italic", 8.0)
     canvas.setFillColor(MUTED)
+    folder_name = cfg.get("folder_name", "ELT3103_5_TEAM12")
     canvas.drawCentredString(PAGE_W / 2, 16.5 * mm,
-                             "Hà Nội – Tháng 12/2026 • Báo cáo Kiểm chứng Thiết kế – Gói nộp bài CLASS.TEAM")
+                             f"Báo cáo Kiểm chứng Thiết kế – Gói nộp bài {folder_name}")
     canvas.restoreState()
 
 
@@ -578,8 +579,9 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     with open(config_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
+    folder_name = cfg.get("folder_name", "ELT3103_5_TEAM12")
     if not project_dir:
-        project_dir = os.path.join(root_dir, "CLASS.TEAM")
+        project_dir = os.path.join(root_dir, folder_name)
     gui_wave_dir = os.path.join(script_dir, "modelsim_gui_waves")
     if not out_pdf:
         out_pdf = os.path.join(root_dir, cfg.get("output_pdf_filename", "NguyenDoDucAnh.pdf"))
@@ -589,7 +591,6 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     instructor = cfg.get("instructor", "TS. Vũ Quốc Tuấn")
     course = cfg.get("course", "Thiết kế số và Vi xử lý (ELT3103 5)")
     university = cfg.get("university", "Trường Đại học Công nghệ – ĐHQGHN (UET)")
-    report_date = cfg.get("date", "Hà Nội, ngày 01 tháng 12 năm 2026")
 
     ev = load_evidence(project_dir)
 
@@ -606,7 +607,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     frame_cover = Frame(MARGIN_L, MARGIN_B, CONTENT_W, PAGE_H - MARGIN_T - MARGIN_B, id="cover")
     frame_body = Frame(MARGIN_L, MARGIN_B, CONTENT_W, PAGE_H - MARGIN_T - MARGIN_B, id="body")
     doc.addPageTemplates([
-        PageTemplate(id="Cover", frames=[frame_cover], onPage=draw_cover_page),
+        PageTemplate(id="Cover", frames=[frame_cover], onPage=lambda c, d: draw_cover_page(c, d, cfg)),
         PageTemplate(id="Body", frames=[frame_body], onPage=lambda c, d: draw_body_page(c, d, cfg)),
     ])
 
@@ -635,9 +636,8 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         ["Giảng viên hướng dẫn", escape(instructor)],
         ["Sinh viên thực hiện", escape(student_name)],
         ["Mã số sinh viên", escape(student_id)],
-        ["Công cụ mô phỏng", "ModelSim Intel FPGA Edition 2020.1 (SystemVerilog thuần)"],
+        ["Công cụ mô phỏng", "ModelSim Intel FPGA Edition 2020.1 &amp; Intel Quartus Prime 20.1 Lite"],
         ["Tài liệu nền tảng", "Harris & Harris – Digital Design and Computer Architecture (ARM Ed.), Ch. 5–7"],
-        ["Ngày hoàn thành", escape(report_date)],
     ]
     story.append(make_table(["Thông tin đồ án", "Chi tiết"], cover_rows, [54 * mm, CONTENT_W - 54 * mm], styles))
     story.append(Spacer(1, 8 * mm))
@@ -767,7 +767,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
         ],
         [44 * mm, 58 * mm, CONTENT_W - 102 * mm], styles, code_cols=[0],
     ))
-    story.append(Paragraph("<i>Bảng 1.3: Phân cấp Module RTL trong CLASS.TEAM/project/.</i>", styles["Caption"]))
+    story.append(Paragraph(f"<i>Bảng 1.3: Phân cấp Module RTL trong {folder_name}/project/.</i>", styles["Caption"]))
 
     story.append(make_table(
         ["Nhóm tín hiệu", "Tên tín hiệu trên DUT / Monitor", "Vai trò trong chu trình xử lý đơn chu kỳ"],
@@ -950,7 +950,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     add_bullets(story, [
         "<b>Ràng buộc Starter Edition:</b> ModelSim Intel FPGA Starter Edition (10.5b / 20.1) không cấp phép UVM, <code>randomize()</code>, "
         "<code>covergroup</code> hay SVA.",
-        "<b>Kiến trúc 5 khối tách biệt:</b> Môi trường trong <code>CLASS.TEAM/testbench/</code> viết bằng SystemVerilog thuần, kết nối trong <code>tb_top.sv</code> (Hình 3.1).",
+        f"<b>Kiến trúc 5 khối tách biệt:</b> Môi trường trong <code>{folder_name}/testbench/</code> viết bằng SystemVerilog thuần, kết nối trong <code>tb_top.sv</code> (Hình 3.1).",
     ], styles)
     story.append(KeepTogether([
         draw_tb_architecture(),
@@ -1004,7 +1004,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
 
     story.append(Paragraph("4.2. Trích đoạn Log mô phỏng thực tế", styles["H2"]))
     add_bullets(story, [
-        "<b>Nguồn log:</b> Trích trực tiếp từ <code>CLASS.TEAM/testbench/results/simulation_transcript.txt</code> sau khi chạy <code>do run.do</code>.",
+        f"<b>Nguồn log:</b> Trích trực tiếp từ <code>{folder_name}/testbench/results/simulation_transcript.txt</code> sau khi chạy <code>do run.do</code>.",
     ], styles)
     log_excerpt = "\n".join([
         "# Errors: 0, Warnings: 0",
@@ -1171,7 +1171,7 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     add_bullets(story, [
         "<b>Mục đích thực nghiệm:</b> Chứng minh Scoreboard và Unit Tests thực sự phát hiện được sai hỏng RTL chứ không phải PASS giả.",
         "<b>Nguyên tắc cô lập RTL:</b> Chèn độc lập <b>3 lỗi đột biến</b> trên bản sao tạm trong ModelSim 2020.1 "
-        "(<i>RTL gốc trong <code>CLASS.TEAM/project/</code> hoàn toàn không bị sửa đổi</i>).",
+        f"(<i>RTL gốc trong <code>{folder_name}/project/</code> hoàn toàn không bị sửa đổi</i>).",
     ], styles)
     if ev["mutations"]:
         mut_rows = [
@@ -1217,15 +1217,15 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("6.2. Hướng dẫn tái lập mô phỏng từ đầu", styles["H2"]))
     repro_cmd = "\n".join([
         "# 1. Chế độ Batch CLI (PowerShell / CMD — chạy tự động toàn bộ Unit + 7 Suites):",
-        "cd CLASS.TEAM",
+        f"cd {folder_name}",
         "vsim -c -do \"do run.do; quit -f\"",
         "",
         "# 2. Chế độ ModelSim GUI (xem dạng sóng trực quan):",
-        "#    Mở ModelSim -> File -> Change Directory -> chọn thư mục CLASS.TEAM/",
+        f"#    Mở ModelSim -> File -> Change Directory -> chọn thư mục {folder_name}/",
         "#    Sau đó gõ trong cửa sổ Transcript:",
         "do run.do",
         "",
-        "# 3. Mở lại waveform đã lưu mà không cần chạy lại mô phỏng (từ CLASS.TEAM/):",
+        f"# 3. Mở lại waveform đã lưu mà không cần chạy lại mô phỏng (từ {folder_name}/):",
         "vsim -view testbench/results/waveforms/vsim.wlf",
     ])
     story.append(make_code_box(repro_cmd, styles))

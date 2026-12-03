@@ -18,7 +18,7 @@ $cfgText = [System.IO.File]::ReadAllText($ConfigPath, [System.Text.Encoding]::UT
 $cfg = $cfgText | ConvertFrom-Json
 
 $RootDir = Split-Path -Parent $PSScriptRoot
-$ClassTeamName = "{0}.{1}" -f $cfg.class_name, $cfg.team_name
+$ClassTeamName = if ($cfg.folder_name) { $cfg.folder_name } else { "{0}.{1}" -f $cfg.class_name, $cfg.team_name }
 $TargetDir = Join-Path $RootDir $ClassTeamName
 
 $PdfName = if ($cfg.output_pdf_filename) { $cfg.output_pdf_filename } else { "HoTenSV.pdf" }

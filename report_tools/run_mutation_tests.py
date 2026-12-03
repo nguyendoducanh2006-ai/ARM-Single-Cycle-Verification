@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 r"""
 Mutation Testing Runner (theo gợi ý Slide 34 - ARM_Build 2.pdf).
-Chạy 3 đột biến có chủ đích trên bản sao tạm của CLASS.TEAM (KHÔNG sửa RTL gốc):
+Chạy 3 đột biến có chủ đích trên bản sao tạm của ELT3103_5_TEAM12 (KHÔNG sửa RTL gốc):
   1. M1_SUB_AS_ADD  : Đổi ALUControl của SUB (4'b0010) từ 2'b01 thành 2'b00 (ADD)
   2. M2_STR_NO_MEMW : Bỏ tín hiệu MemW của STR (10'b1001110100 -> 10'b1001110000)
   3. M3_EQ_INVERTED : Đảo điều kiện EQ (4'b0000: CondEx = zero -> ~zero)
 
 Kết quả thực tế từ ModelSim được ghi vào:
-  D:\TKS_PROJECT\CLASS.TEAM\testbench\results\mutation_test_summary.txt
+  D:\TKS_PROJECT\ELT3103_5_TEAM12\testbench\results\mutation_test_summary.txt
 """
 
 import os
@@ -19,7 +19,7 @@ import sys
 
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SRC_CLASS_TEAM = os.path.join(ROOT_DIR, "CLASS.TEAM")
+SRC_CLASS_TEAM = os.path.join(ROOT_DIR, "ELT3103_5_TEAM12")
 TMP_BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_mut_tmp")
 OUT_SUMMARY = os.path.join(SRC_CLASS_TEAM, "testbench", "results", "mutation_test_summary.txt")
 

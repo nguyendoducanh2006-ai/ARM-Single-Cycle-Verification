@@ -535,6 +535,6 @@ def verify_all(tests_root: Path) -> int:
 
 
 if __name__ == "__main__":
-    default_root = Path(r"D:\TKS_PROJECT\CLASS.TEAM\testbench\tests")
+    default_root = Path(r"D:\TKS_PROJECT\ELT3103_5_TEAM12\testbench\tests")
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else default_root
     sys.exit(verify_all(root))

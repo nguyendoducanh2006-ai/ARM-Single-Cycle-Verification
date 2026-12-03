@@ -25,7 +25,7 @@ Dự án kiểm chứng thiết kế (**Design Verification**) cho bộ xử lý
 
 ```text
 TKS_PROJECT/
-├── CLASS.TEAM/                         # Thư mục chuẩn nộp bài cuối kỳ
+├── ELT3103_5_TEAM12/                   # Thư mục chuẩn nộp bài cuối kỳ
 │   ├── project/                        # RTL thiết kế (single_cycle_arm_ch7.sv, imem.sv, dmem.sv, top.sv, memfile.dat)
 │   ├── testbench/                      # Môi trường kiểm chứng (Driver, Monitor, RefModel, Scoreboard, Coverage, Unit Tests)
 │   │   ├── tests/                      # 7 bộ kịch bản kiểm thử (.asm, .dat, dmem_init.dat)
@@ -38,7 +38,7 @@ TKS_PROJECT/
 │   ├── generate_uet_report.py          # Tạo báo cáo NguyenDoDucAnh.pdf từ kết quả mô phỏng & ảnh ModelSim GUI thật
 │   ├── generate_study_guide.py         # Tạo tài liệu ôn tập & giải thích mã Assembly từng dòng
 │   ├── verify_asm.py                   # Trình giải mã & kiểm chứng mã máy độc lập bằng Python
-│   └── rebuild_submission.ps1          # Tự động cập nhật PDF & đóng gói lại CLASS.TEAM.zip
+│   └── rebuild_submission.ps1          # Tự động cập nhật PDF & đóng gói lại ELT3103_5_TEAM12.zip
 ├── NguyenDoDucAnh.pdf                  # Bản báo cáo đồ án PDF hoàn chỉnh
 ├── Tai_Lieu_On_Tap_ARM_Single_Cycle.pdf# Tài liệu hệ thống kiến thức, sơ đồ khối & giải thích 7 bộ test
 └── project/                            # Đề bài, hướng dẫn ModelSim Tutorial & ảnh cấu trúc mẫu
@@ -75,7 +75,7 @@ Môi trường được thiết kế bằng **SystemVerilog thuần** (100% tư�
 | **Tổng cộng (`tb_top`)** | **7 / 7 Suites** | **2.238 / 2.238 PASS (`0 FAILURES`)**, **Coverage 33 / 33 (100%)** |
 
 ### Kiểm chứng độ nhạy bắt lỗi (Mutation Testing — 3 / 3 KILLED)
-Thực hiện trên bản sao cô lập qua `python report_tools/run_mutation_tests.py` (không sửa RTL gốc; log đầy đủ tại `CLASS.TEAM/testbench/results/mutation_test_summary.txt`):
+Thực hiện trên bản sao cô lập qua `python report_tools/run_mutation_tests.py` (không sửa RTL gốc; log đầy đủ tại `ELT3103_5_TEAM12/testbench/results/mutation_test_summary.txt`):
 - **`M1_SUB_AS_ADD`** (`SUB -> ADD`): Unit Test `FAIL=3`, `tb_top` `0/7 passed` (`2602` checks FAIL) → **KILLED**.
 - **`M2_STR_NO_MEMW`** (`STR MemW = 0`): Unit Test `FAIL=2`, `tb_top` `0/7 passed` (`969` checks FAIL) → **KILLED**.
 - **`M3_EQ_INVERTED`** (`EQ: zero -> ~zero`): Unit Test `FAIL=3`, `tb_top` `4/7 passed` (`737` checks FAIL tại `test_textbook, test_branch, test_integration`) → **KILLED**.
@@ -86,10 +86,10 @@ Thực hiện trên bản sao cô lập qua `python report_tools/run_mutation_te
 
 ### Chạy mô phỏng ModelSim (tự động)
 ```powershell
-cd CLASS.TEAM
+cd ELT3103_5_TEAM12
 vsim -c -do "do run.do; quit -f"
 ```
-Hoặc mở ModelSim GUI, chuyển thư mục về `CLASS.TEAM/` rồi gõ `do run.do` trong cửa sổ **Transcript** để xem trực tiếp waveform.
+Hoặc mở ModelSim GUI, chuyển thư mục về `ELT3103_5_TEAM12/` rồi gõ `do run.do` trong cửa sổ **Transcript** để xem trực tiếp waveform.
 
 ### Mở & tổng hợp trên Intel Quartus Prime 20.1
 1. Mở file `ARM_SingleCycle_Quartus/arm_single_cycle.qpf`.
