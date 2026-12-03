@@ -1,5 +1,5 @@
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 07:57:07 on Dec 03,2026
+# Start time: 09:09:54 on Dec 03,2026
 # vlog -sv -work work project/single_cycle_arm_ch7.sv project/imem.sv project/dmem.sv project/top.sv 
 # -- Compiling module arm
 # -- Compiling module controller
@@ -20,10 +20,10 @@
 # 
 # Top level modules:
 # 	top
-# End time: 07:57:07 on Dec 03,2026, Elapsed time: 0:00:00
+# End time: 09:09:54 on Dec 03,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 07:57:07 on Dec 03,2026
+# Start time: 09:09:54 on Dec 03,2026
 # vlog -sv -work work testbench/testbench_arm_control.sv testbench/driver.sv testbench/monitor.sv testbench/reference_model.sv testbench/scoreboard.sv testbench/coverage.sv testbench/tb_top.sv 
 # -- Compiling module testbench_arm_control
 # -- Compiling module driver
@@ -36,10 +36,10 @@
 # Top level modules:
 # 	testbench_arm_control
 # 	tb_top
-# End time: 07:57:07 on Dec 03,2026, Elapsed time: 0:00:00
+# End time: 09:09:54 on Dec 03,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vsim -voptargs="+acc" -L ../work ../work.testbench_arm_control "+AUTO_FINISH" -wlf ../testbench/results/waveforms/control_unit.wlf 
-# Start time: 07:57:07 on Dec 03,2026
+# Start time: 09:09:55 on Dec 03,2026
 # Loading sv_std.std
 # Loading ../work.testbench_arm_control
 # Loading ../work.top
@@ -206,10 +206,10 @@
 #    Time: 200 ns  Iteration: 1  Instance: /testbench_arm_control
 # Break in NamedBeginStat CHECK_CPU_STORES at D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv line 373
 # Stopped at D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv line 373
-# End time: 07:57:08 on Dec 03,2026, Elapsed time: 0:00:01
+# End time: 09:09:55 on Dec 03,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vsim -voptargs="+acc" -lib work work.tb_top -wlf testbench/results/waveforms/vsim.wlf 
-# Start time: 07:57:08 on Dec 03,2026
+# Start time: 09:09:55 on Dec 03,2026
 # Loading sv_std.std
 # Loading work.tb_top
 # Loading work.top
@@ -233,11 +233,6 @@
 # Loading work.reference_model
 # Loading work.scoreboard
 # Loading work.coverage
-# ** Warning: (vsim-WLF-5000) WLF file currently in use: testbench/results/waveforms/vsim.wlf
-#           File in use by: Lenovo  Hostname: CASACNUOC  ProcessID: 5660
-#           Attempting to use alternate WLF file "testbench/results/waveforms/wlftryd0vb".
-# ** Warning: (vsim-WLF-5001) Could not open WLF file: testbench/results/waveforms/vsim.wlf
-#           Using alternate file: testbench/results/waveforms/wlftryd0vb
 # ** Warning: (vsim-7) Failed to open readmem file "memfile.dat" in read mode.
 # No such file or directory. (errno = ENOENT)    : project/imem.sv(11)
 #    Time: 0 ps  Iteration: 0  Instance: /tb_top/dut/imem
@@ -276,5 +271,6 @@
 #    Time: 1856 ns  Iteration: 0  Instance: /tb_top
 # Break in Module tb_top at testbench/tb_top.sv line 357
 # Stopped at testbench/tb_top.sv line 357
-# End time: 07:57:09 # End time: 08:32:48 on Dec 03,2026, Elapsed time: 0:54:12
-# Errors: 0, Warnings: 3
+# End time: 09:09:55 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+#  quit -f
