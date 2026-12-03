@@ -70,6 +70,12 @@ Môi trường được thiết kế bằng **SystemVerilog thuần** (100% tư�
 | **7. `test_reset_seq`** | Reset khởi động, chạy tuần tự, xung reset giữa chừng & chạy lại (24 chu kỳ) | **323 / 323 PASS** |
 | **Tổng cộng (`tb_top`)** | **7 / 7 Suites** | **2.238 / 2.238 PASS (`0 FAILURES`)**, **Coverage 33 / 33 (100%)** |
 
+### Kiểm chứng độ nhạy bắt lỗi (Mutation Testing — 3 / 3 KILLED)
+Thực hiện trên bản sao cô lập qua `python report_tools/run_mutation_tests.py` (không sửa RTL gốc; log đầy đủ tại `CLASS.TEAM/testbench/results/mutation_test_summary.txt`):
+- **`M1_SUB_AS_ADD`** (`SUB -> ADD`): Unit Test `FAIL=3`, `tb_top` `0/7 passed` (`2602` checks FAIL) → **KILLED**.
+- **`M2_STR_NO_MEMW`** (`STR MemW = 0`): Unit Test `FAIL=2`, `tb_top` `0/7 passed` (`969` checks FAIL) → **KILLED**.
+- **`M3_EQ_INVERTED`** (`EQ: zero -> ~zero`): Unit Test `FAIL=3`, `tb_top` `4/7 passed` (`737` checks FAIL tại `test_textbook, test_branch, test_integration`) → **KILLED**.
+
 ---
 
 ## 5. Hướng dẫn chạy nhanh

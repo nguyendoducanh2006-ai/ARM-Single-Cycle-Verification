@@ -1,0 +1,40 @@
+============================================================================
+ARM SINGLE-CYCLE MUTATION TESTING SUMMARY (SLIDE 34 - MODELSIM VERIFIED)
+============================================================================
+
+[M1_SUB_AS_ADD] Đổi ALUControl của SUB thành ADD (2'b01 -> 2'b00)
+  Location       : single_cycle_arm_ch7.sv (decoder, dòng 159)
+  Unit Test      : PASS=117 FAIL=3
+  Full CPU tb_top: 0/7 suites passed | Checks PASS=7566 FAIL=2602
+  Failed Suites  : test_textbook, test_add_sub, test_logic, test_memory, test_branch, test_integration, test_reset_seq
+  Verdict        : KILLED (DETECTED)
+  Sample FAIL Logs:
+    - [FAIL] SUB immediate ALUControl actual=00 expected=01
+    - [FAIL] test_textbook cyc=0 t=21: Pre.ALUResult mismatch (DUT=0x00000010, REF=0x00000000)
+    - [FAIL] test_textbook cyc=0 t=21: Pre.Result mismatch (DUT=0x00000010, REF=0x00000000)
+
+[M2_STR_NO_MEMW] Bỏ tín hiệu MemW của lệnh STR (10'b1001110100 -> 10'b1001110000)
+  Location       : single_cycle_arm_ch7.sv (decoder, dòng 137)
+  Unit Test      : PASS=118 FAIL=2
+  Full CPU tb_top: 0/7 suites passed | Checks PASS=9120 FAIL=969
+  Failed Suites  : test_textbook, test_add_sub, test_logic, test_memory, test_branch, test_integration, test_reset_seq
+  Verdict        : KILLED (DETECTED)
+  Sample FAIL Logs:
+    - [FAIL] STR MemW actual=0 expected=1
+    - [FAIL] test_textbook cyc=14 t=161: Pre.MemWrite mismatch (DUT=0, REF=1)
+    - [FAIL] test_textbook cyc=14 t=166: Post.DMEM[0x60] mismatch (DUT=0x00000000, REF=0x00000007)
+
+[M3_EQ_INVERTED] Đảo điều kiện EQ trong condcheck (zero -> ~zero)
+  Location       : single_cycle_arm_ch7.sv (condcheck, dòng 228)
+  Unit Test      : PASS=117 FAIL=3
+  Full CPU tb_top: 4/7 suites passed | Checks PASS=3724 FAIL=737
+  Failed Suites  : test_textbook, test_branch, test_integration
+  Verdict        : KILLED (DETECTED)
+  Sample FAIL Logs:
+    - [FAIL] CondCheck EQ Flags=0100 actual=0 expected=1
+    - [FAIL] test_textbook cyc=8 t=101: Pre.CondEx mismatch (DUT=1, REF=0)
+    - [FAIL] test_textbook cyc=8 t=101: Pre.PCSrc mismatch (DUT=1, REF=0)
+
+============================================================================
+MUTATION SCORE: 3 / 3 KILLED (100.0%)
+============================================================================

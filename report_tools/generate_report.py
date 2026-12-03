@@ -250,18 +250,23 @@ def parse_simulation_evidence(project_dir: str) -> dict:
     transcript_path = os.path.join(results_dir, "simulation_transcript.txt")
     sim_log_path = os.path.join(results_dir, "simulation.log")
     cov_path = os.path.join(results_dir, "coverage_summary.txt")
+    mut_path = os.path.join(results_dir, "mutation_test_summary.txt")
     csv_path = os.path.join(results_dir, "waveform_data.csv")
     wave_dir = os.path.join(results_dir, "waveforms")
 
     transcript = read_text_safe(transcript_path)
     sim_log = read_text_safe(sim_log_path)
     cov_txt = read_text_safe(cov_path)
+    mut_txt = read_text_safe(mut_path)
 
     ev = {
         "has_results": bool(transcript or sim_log or cov_txt),
         "transcript": transcript,
         "sim_log": sim_log,
         "cov_txt": cov_txt,
+        "mut_txt": mut_txt,
+        "mutations": [],
+        "mutation_score": "",
         "unit_pass": None,
         "unit_fail": None,
         "full_cpu_pass": False,
@@ -405,6 +410,41 @@ def parse_simulation_evidence(project_dir: str) -> dict:
                     st["branches_taken"] += 1
                 if len(st["sample_rows"]) < 28:
                     st["sample_rows"].append(row)
+
+    # Parse mutation_test_summary.txt
+    if mut_txt:
+        cur_mut = None
+        for ln in mut_txt.splitlines():
+            s = ln.strip()
+            m_hdr = re.match(r"^\[(M\d+_[A-Z0-9_]+)\]\s*(.+)$", s)
+            if m_hdr:
+                if cur_mut:
+                    ev["mutations"].append(cur_mut)
+                cur_mut = {
+                    "id": m_hdr.group(1),
+                    "title": m_hdr.group(2).strip(),
+                    "unit": "",
+                    "tb": "",
+                    "failed_suites": "",
+                    "verdict": "",
+                    "sample": "",
+                }
+                continue
+            if cur_mut:
+                if s.startswith("Unit Test"):
+                    cur_mut["unit"] = s.split(":", 1)[1].strip()
+                elif s.startswith("Full CPU tb_top"):
+                    cur_mut["tb"] = s.split(":", 1)[1].strip()
+                elif s.startswith("Failed Suites"):
+                    cur_mut["failed_suites"] = s.split(":", 1)[1].strip()
+                elif s.startswith("Verdict"):
+                    cur_mut["verdict"] = s.split(":", 1)[1].strip()
+                elif s.startswith("- [FAIL]") and not cur_mut["sample"]:
+                    cur_mut["sample"] = s[2:].strip()
+            if s.startswith("MUTATION SCORE:"):
+                ev["mutation_score"] = s
+        if cur_mut:
+            ev["mutations"].append(cur_mut)
 
     return ev
 
@@ -1265,7 +1305,36 @@ def build_story(cfg: dict, project_dir: str, ev: dict, styles: dict):
         ["Kiểm chứng dựa trên Directed Tests (do giới hạn Starter Edition).", "Chưa tự động sinh tổ hợp ngẫu nhiên hàng nghìn chuỗi lệnh.", "Xây dựng bộ sinh lệnh ngẫu nhiên có ràng buộc (Constrained-Random Generator) bằng Python hoặc SystemVerilog trên QuestaSim."],
     ]
     story.append(make_table(lim_rows, [48 * mm, 58 * mm, 68 * mm], styles))
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 5))
+
+    story.append(Paragraph("6.5. Thực nghiệm chèn lỗi có chủ đích (Mutation Testing — chứng minh khả năng bắt lỗi)", styles["H2"]))
+    story.append(
+        Paragraph(
+            "Để chứng minh môi trường kiểm chứng thực sự phát hiện được sai hỏng phần cứng chứ không chỉ trả kết quả PASS giả, "
+            "nhóm đã thực hiện chèn độc lập <b>3 lỗi có chủ đích</b> vào bản sao tạm của RTL (<i>không làm thay đổi RTL nộp bài</i>) "
+            "theo hướng dẫn kiểm thử đột biến và chạy lại đầy đủ cả <code>testbench_arm_control</code> lẫn <code>tb_top</code> trên ModelSim 20.1:",
+            styles["Body"],
+        )
+    )
+    if ev["mutations"]:
+        mut_rows = [["Mã lỗi (Mutant)", "Mô tả lỗi chèn vào bản sao RTL", "Unit Test", "Scoreboard tb_top", "Trạng thái"]]
+        for m in ev["mutations"]:
+            mut_rows.append([
+                m["id"],
+                m["title"],
+                m["unit"],
+                f"{m['tb']} (Fail: {m['failed_suites']})",
+                m["verdict"],
+            ])
+        story.append(make_table(mut_rows, [28 * mm, 48 * mm, 28 * mm, 46 * mm, 24 * mm], styles, center_cols=[4], code_cols=[0]))
+        story.append(Spacer(1, 3))
+    if ev["mut_txt"]:
+        compact_mut_lines = [
+            ln for ln in ev["mut_txt"].splitlines()
+            if not ln.strip().startswith("Failed Suites")
+        ]
+        story.append(make_code_box("\n".join(compact_mut_lines), styles, max_lines=38))
+    story.append(Spacer(1, 4))
 
     story.append(
         make_callout(
