@@ -140,7 +140,8 @@ def build_styles():
         textColor=colors.HexColor("#1E293B"), alignment=TA_JUSTIFY, spaceAfter=4.5,
     )
     s["Bullet"] = ParagraphStyle(
-        "Bullet", parent=s["Body"], leftIndent=12, firstLineIndent=-8, spaceAfter=3.0,
+        "Bullet", parent=s["Body"], alignment=TA_LEFT, leftIndent=11, firstLineIndent=-7,
+        leading=13.0, spaceAfter=2.4,
     )
     s["TableHeader"] = ParagraphStyle(
         "TableHeader", fontName="Arial-Bold", fontSize=7.9, leading=10.4,
@@ -177,7 +178,7 @@ def build_styles():
     )
     s["CalloutBody"] = ParagraphStyle(
         "CalloutBody", fontName="Arial", fontSize=8.7, leading=12.3,
-        textColor=colors.HexColor("#1E293B"), alignment=TA_JUSTIFY,
+        textColor=colors.HexColor("#1E293B"), alignment=TA_LEFT,
     )
     s["TOC1"] = ParagraphStyle(
         "TOC1", fontName="Arial-Bold", fontSize=9.5, leading=14,
@@ -198,6 +199,11 @@ def read_text_safe(path: str) -> str:
         return ""
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         return f.read()
+
+
+def add_bullets(story, items, styles):
+    for item in items:
+        story.append(Paragraph(f"• {item}", styles["Bullet"]))
 
 
 def make_callout(title: str, body_html: str, styles, bg=SKY, border_col=BLUE):
@@ -661,53 +667,38 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
 
     # ==================== TÓM TẮT ====================
     story.append(Paragraph("TÓM TẮT (EXECUTIVE SUMMARY)", styles["H1"]))
-    story.append(Paragraph(
-        "Báo cáo này trình bày toàn bộ quy trình phân tích kiến trúc, lập kế hoạch kiểm thử (Verification Plan), xây dựng môi trường "
-        "kiểm chứng phân tầng bằng SystemVerilog, chạy mô phỏng tự động trên <b>ModelSim Intel FPGA Edition 2020.1</b> và tổng hợp phần cứng "
-        "trên <b>Intel Quartus Prime 20.1 Lite Edition</b> cho bộ xử lý <b>ARMv4 Single-Cycle 32-bit</b> hỗ trợ tập con 7 lệnh cơ bản "
-        "(<code>ADD, SUB, AND, ORR, LDR, STR, B/BEQ</code>) theo giáo trình <i>Digital Design and Computer Architecture – ARM Edition</i> "
-        "(Sarah L. Harris &amp; David Money Harris, Chương 5 đến Phần 7.6).",
-        styles["Body"],
-    ))
-    story.append(Paragraph(
-        "• <b>Unit Verification (testbench_arm_control.sv):</b> Kiểm chứng độc lập tổ hợp <code>decoder</code>, <code>condcheck</code> (15 mã điều kiện) "
-        "và <code>controller</code>, kết hợp chạy chương trình giáo trình (<code>memfile.dat</code>, <code>MEM[100]=7</code>), đạt <b>120/120 PASS (FAIL = 0)</b>.",
-        styles["Bullet"],
-    ))
-    story.append(Paragraph(
-        "• <b>System-Level Verification (tb_top.sv):</b> Thiết kế theo mô hình phân tách trách nhiệm 5 khối bằng SystemVerilog thuần "
-        "(tương thích ModelSim Starter Edition không có UVM/covergroup/SVA): <code>Driver</code> – <code>Monitor</code> – "
-        "<code>Golden Reference Model</code> – <code>Scoreboard</code> – <code>Coverage Tracker</code>, thực thi tuần tự 7 bộ kịch bản "
-        "(<code>test_textbook, test_add_sub, test_logic, test_memory, test_branch, test_integration, test_reset_seq</code>).",
-        styles["Bullet"],
-    ))
-    story.append(Paragraph(
-        "Kết quả thực nghiệm trên ModelSim 2020.1 biên dịch sạch với <b>0 Errors, 0 Warnings</b>; đạt <b>7/7 Suites PASSED</b> qua "
-        "170 chu kỳ active (+4 chu kỳ reset) với <b>2.238/2.238 phép so sánh khớp tuyệt đối (FAIL = 0)</b> trên cả tín hiệu pre-commit, "
-        "post-commit và toàn bộ trạng thái cuối <code>RF[0..14]</code>, <code>DMEM[0..63]</code>. Bộ theo dõi Coverage đạt <b>33/33 tiêu chí [MET] (100.0%)</b>, "
-        "thực nghiệm Mutation Testing đạt <b>3/3 KILLED</b>, và tổng hợp Quartus Prime 20.1 trên Cyclone V đạt <b>1.741 ALMs</b>, <b>1.448 ALUTs</b>, <b>2.307 registers</b>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Mục tiêu &amp; DUT:</b> Bộ xử lý <b>ARMv4 Single-Cycle 32-bit</b> hỗ trợ 7 lệnh cơ bản "
+        "(<code>ADD, SUB, AND, ORR, LDR, STR, B/BEQ</code>) theo giáo trình <i>Harris &amp; Harris</i> (Chương 5–7).",
+        "<b>Công cụ thực hiện:</b> Mô phỏng RTL trên <b>ModelSim Intel FPGA 2020.1</b>; tổng hợp phần cứng "
+        "trên <b>Intel Quartus Prime 20.1 Lite</b> (Cyclone V).",
+        "<b>Unit Verification (<code>testbench_arm_control.sv</code>):</b> Kiểm chứng độc lập <code>decoder</code>, "
+        "<code>condcheck</code> (15 mã Cond), <code>controller</code> và chương trình giáo trình (<code>memfile.dat</code>, "
+        "<code>MEM[100]=7</code>) → đạt <b>120/120 PASS (FAIL = 0)</b>.",
+        "<b>System Verification (<code>tb_top.sv</code>):</b> Môi trường 5 khối SystemVerilog thuần "
+        "(<code>Driver – Monitor – Golden Reference Model – Scoreboard – Coverage Tracker</code>) chạy 7 bộ test → "
+        "biên dịch sạch <b>0 Errors, 0 Warnings</b>, đạt <b>7/7 Suites PASSED</b> (170 active + 4 reset cycles) "
+        "và <b>2.238/2.238 checks (FAIL = 0)</b>.",
+        "<b>Coverage, Mutation &amp; Quartus:</b> Functional Coverage đạt <b>33/33 [MET] (100.0%)</b>; "
+        "Mutation Testing đạt <b>3/3 KILLED</b>; tổng hợp Quartus trên Cyclone V đạt <b>1.741 ALMs</b>, "
+        "<b>1.448 ALUTs</b>, <b>2.307 registers</b>.",
+    ], styles)
 
     # ==================== CHƯƠNG 1 ====================
     story.append(Paragraph("CHƯƠNG 1: GIỚI THIỆU, CƠ SỞ LÝ THUYẾT VÀ KIẾN TRÚC DUT", styles["H1"]))
 
     story.append(Paragraph("1.1. Đặt vấn đề và mục tiêu", styles["H2"]))
-    story.append(Paragraph(
-        "Trong thiết kế vi mạch số, việc xác minh tính đúng đắn của một bộ vi xử lý hoàn chỉnh phức tạp hơn đáng kể so với các mạch tổ hợp "
-        "hay máy trạng thái hữu hạn đơn giản. Hành vi của bộ xử lý tại mỗi chu kỳ không chỉ phụ thuộc vào mã lệnh 32-bit hiện tại mà còn chịu "
-        "chi phối bởi trạng thái kiến trúc nội tại gồm tập thanh ghi (<code>R0..R14</code>), thanh ghi cờ (<code>Flags = {N, Z, C, V}</code>), "
+    add_bullets(story, [
+        "<b>Bối cảnh kiểm chứng CPU:</b> Xác minh bộ vi xử lý phức tạp hơn mạch tổ hợp/FSM đơn lẻ do hành vi mỗi chu kỳ "
+        "phụ thuộc đồng thời vào mã lệnh 32-bit và trạng thái kiến trúc nội tại.",
+        "<b>Trạng thái cần đối chiếu:</b> Tập thanh ghi (<code>R0..R14</code>), thanh ghi cờ (<code>Flags = {N, Z, C, V}</code>), "
         "bộ đếm chương trình (<code>PC</code>) và bộ nhớ dữ liệu (<code>DMEM</code>).",
-        styles["Body"],
-    ))
-    for b in [
-        "Phân tích cơ sở lý thuyết Chương 5–7 Harris &amp; Harris, đặc tả 7 lệnh cơ bản, vi kiến trúc Datapath, Controller và giao tiếp bộ nhớ.",
-        "Phân tích chi tiết luồng Input – Control – Output cho các nhóm lệnh Data-Processing, Memory và Branch/Conditional Execution.",
-        "Lập Verification Plan / Test Plan truy vết đầy đủ từ yêu cầu tập lệnh tới Unit Tests, 7 System Suites và 33 tiêu chí Coverage.",
-        "Xây dựng môi trường kiểm chứng phân tầng SystemVerilog thuần tự động hóa qua <code>run.do</code>, đối chiếu log, waveform và Mutation Testing.",
-        "Tổng hợp phần cứng trên Intel Quartus Prime 20.1 (<code>ARM_SingleCycle_Quartus</code>), tổng kết phát hiện kỹ thuật và hướng cải tiến.",
-    ]:
-        story.append(Paragraph(f"• {b}", styles["Bullet"]))
+        "<b>Phân tích lý thuyết:</b> Hệ thống hóa Chương 5–7 Harris &amp; Harris, đặc tả 7 lệnh cơ bản, Datapath, Controller và bộ nhớ.",
+        "<b>Luồng Input–Control–Output:</b> Chi tiết hóa xử lý cho các nhóm lệnh Data-Processing, Memory và Branch/Conditional Execution.",
+        "<b>Kế hoạch kiểm thử:</b> Lập Verification Plan truy vết đầy đủ từ đặc tả tập lệnh tới Unit Tests, 7 System Suites và 33 tiêu chí Coverage.",
+        "<b>Kiểm chứng tự động:</b> Xây dựng testbench phân tầng SystemVerilog thuần tự động qua <code>run.do</code>, đối chiếu log, waveform và Mutation Testing.",
+        "<b>Tổng hợp phần cứng:</b> Tổng hợp trên Intel Quartus Prime 20.1 (<code>ARM_SingleCycle_Quartus</code>), tổng kết phát hiện kỹ thuật và cải tiến.",
+    ], styles)
 
     story.append(Paragraph("1.2. Cơ sở lý thuyết nền tảng (Chương 5, 6, 7 Harris &amp; Harris)", styles["H2"]))
     story.append(make_table(
@@ -746,10 +737,9 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
 
     story.append(make_callout(
         "Chu kỳ tới hạn (Critical Path – Phương trình 7.3, Harris &amp; Harris tr. 404)",
-        "Lệnh có đường trễ tổ hợp dài nhất là <b>LDR</b> vì đi qua cả bộ nhớ lệnh lẫn bộ nhớ dữ liệu:<br/>"
-        "<font name='Consolas'>T_c1 = t_pcq(PC) + 2·t_mem(IMEM+DMEM) + t_dec + t_RFread + t_ALU + 2·t_mux + t_RFsetup</font><br/>"
-        "Trong mô phỏng RTL chu kỳ 10 ns (100 MHz), testbench lấy mẫu tín hiệu tổ hợp tại cạnh xuống (<code>negedge clk + 1ns</code>) "
-        "khi mọi đường dẫn đã ổn định trước cạnh lên kế tiếp chốt trạng thái.",
+        "• <b>Đường trễ dài nhất (LDR):</b> Đi qua cả bộ nhớ lệnh (IMEM) lẫn bộ nhớ dữ liệu (DMEM).<br/>"
+        "• <b>Công thức:</b> <font name='Consolas'>T_c1 = t_pcq(PC) + 2·t_mem(IMEM+DMEM) + t_dec + t_RFread + t_ALU + 2·t_mux + t_RFsetup</font><br/>"
+        "• <b>Quy ước lấy mẫu RTL:</b> Chu kỳ 10 ns (100 MHz); lấy mẫu tổ hợp tại <code>negedge clk + 1ns</code> trước cạnh lên chốt trạng thái.",
         styles,
     ))
     story.append(Spacer(1, 3 * mm))
@@ -798,12 +788,11 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("CHƯƠNG 2: PHÂN TÍCH LOGIC INPUT – CONTROL – OUTPUT TẬP LỆNH", styles["H1"]))
 
     story.append(Paragraph("2.1. Bảng giải mã tín hiệu điều khiển đầy đủ", styles["H2"]))
-    story.append(Paragraph(
-        "Từ phân tích trực tiếp mã nguồn <code>decoder</code> (dòng 103–175 trong <code>single_cycle_arm_ch7.sv</code>), vector 10-bit "
-        "<code>controls = {RegSrc[1:0], ImmSrc[1:0], ALUSrc, MemtoReg, RegW, MemW, Branch, ALUOp}</code> cùng <code>ALUControl</code>, "
-        "<code>FlagW</code> và <code>PCS</code> được tổng hợp như Bảng 2.1:",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Nguồn đối chiếu:</b> Trích trực tiếp từ module <code>decoder</code> (dòng 103–175, <code>single_cycle_arm_ch7.sv</code>).",
+        "<b>Vector điều khiển 10-bit:</b> <code>controls = {RegSrc[1:0], ImmSrc[1:0], ALUSrc, MemtoReg, RegW, MemW, Branch, ALUOp}</code> "
+        "kèm <code>ALUControl</code>, <code>FlagW</code> và <code>PCS</code> (Bảng 2.1).",
+    ], styles)
     story.append(make_table(
         ["Nhóm lệnh", "Op", "Funct", "RegSrc", "ImmSrc", "ALUSrc", "M2R", "RegW", "MemW", "Br", "ALUOp", "ALUCtrl", "FlagW (S=0/1)"],
         [
@@ -819,14 +808,15 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("<i>Bảng 2.1: Bảng giải mã tín hiệu điều khiển đầy đủ của module decoder (*M2R=MemtoReg=1 ở STR là don't-care do RegW=0).</i>", styles["Caption"]))
 
     story.append(Paragraph("2.2. Nhóm lệnh xử lý dữ liệu (Data-Processing: I=0 và I=1)", styles["H2"]))
-    story.append(Paragraph(
-        "Nhóm Data-Processing (<code>ADD, SUB, AND, ORR</code>) có <code>Op = 2'b00</code>. Bit <code>I = Instr[25]</code> quy định toán hạng thứ hai: "
-        "khi <code>I = 0</code> lấy <code>RF[Rm]</code> (<code>ALUSrc = 0</code>); khi <code>I = 1</code>, khối <code>extend</code> mở rộng 0 hằng số 8-bit thành "
-        "<code>ExtImm = {24'b0, Instr[7:0]}</code> (<code>ImmSrc = 2'b00, ALUSrc = 1</code>). Trong <code>alu</code>, phép trừ thực hiện "
-        "<code>{1'b0,a} + {1'b0,~b} + 33'd1</code>. Trong <code>decoder</code>, <code>FlagW[1] = S</code> và <code>FlagW[0] = S &amp;&amp; (ALUControl==00 || 01)</code> "
-        "nhằm bảo đảm <code>ANDS/ORRS</code> chỉ cập nhật <code>N, Z</code> và bảo toàn <code>C, V</code>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Định dạng (<code>Op = 2'b00</code>):</b> Hỗ trợ 4 phép toán <code>ADD, SUB, AND, ORR</code>.",
+        "<b>Chọn toán hạng <code>SrcB</code> (bit <code>I = Instr[25]</code>):</b> Khi <code>I=0</code> lấy thanh ghi <code>RF[Rm]</code> "
+        "(<code>ALUSrc=0</code>); khi <code>I=1</code>, <code>extend</code> mở rộng 0 hằng số 8-bit thành <code>{24'b0, Instr[7:0]}</code> "
+        "(<code>ImmSrc=2'b00, ALUSrc=1</code>).",
+        "<b>Phép trừ trong ALU:</b> Thực hiện <code>{1'b0,a} + {1'b0,~b} + 33'd1</code> để sinh đồng thời kết quả bù 2 và cờ nhớ/tràn.",
+        "<b>Quy tắc cập nhật cờ <code>FlagW</code>:</b> <code>FlagW[1] = S</code> và <code>FlagW[0] = S &amp;&amp; (ALUControl==00 || 01)</code> "
+        "nhằm bảo đảm <code>ANDS/ORRS</code> chỉ cập nhật <code>N, Z</code> và giữ nguyên <code>C, V</code>.",
+    ], styles)
     story.append(make_table(
         ["Thành phần xử lý", "DP dạng Thanh ghi (I = 0)", "DP dạng Immediate (I = 1)"],
         [
@@ -856,12 +846,13 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("<i>Bảng 2.3: Ví dụ đối chiếu thực tế trích từ test_add_sub và test_logic.</i>", styles["Caption"]))
 
     story.append(Paragraph("2.3. Nhóm lệnh truy cập bộ nhớ (Memory: LDR và STR)", styles["H2"]))
-    story.append(Paragraph(
-        "Nhóm Memory có <code>Op = 2'b01</code>, tính địa chỉ <code>DataAdr = ALUResult = RF[Rn] + {20'b0, Instr[11:0]}</code> "
-        "(<code>ImmSrc=2'b01, ALUSrc=1, ALUControl=00</code>). Điểm đặc biệt của <code>STR</code> là decoder đặt <code>RegSrc=2'b10</code> "
-        "để mux <code>ra2_mux</code> chuyển cổng đọc RA2 từ <code>Rm</code> sang <code>Rd (Instr[15:12])</code>, đưa dữ liệu <code>RF[Rd]</code> ra đường <code>WriteData</code>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Tính địa chỉ (<code>Op = 2'b01</code>):</b> <code>DataAdr = ALUResult = RF[Rn] + {20'b0, Instr[11:0]}</code> "
+        "(<code>ImmSrc=2'b01, ALUSrc=1, ALUControl=00</code>).",
+        "<b>Lệnh đọc <code>LDR (L = 1)</code>:</b> <code>RegSrc=00, MemtoReg=1, RegW=1, MemW=0</code> → nạp <code>ReadData</code> từ <code>dmem</code> vào <code>RF[Rd]</code>.",
+        "<b>Lệnh ghi <code>STR (L = 0)</code>:</b> <code>RegSrc=2'b10</code> chuyển cổng đọc RA2 sang <code>Rd (Instr[15:12])</code> "
+        "để xuất <code>WriteData = RF[Rd]</code> ghi xuống <code>dmem</code> khi <code>MemWrite=1</code>.",
+    ], styles)
     story.append(make_table(
         ["Thành phần xử lý", "Lệnh đọc bộ nhớ LDR (L = 1)", "Lệnh ghi bộ nhớ STR (L = 0)"],
         [
@@ -888,13 +879,13 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("<i>Bảng 2.5: Ví dụ đối chiếu thực tế trích từ test_memory.</i>", styles["Caption"]))
 
     story.append(Paragraph("2.4. Nhóm lệnh rẽ nhánh và thực thi có điều kiện (BEQ, B, B&lt;cond&gt;, R15)", styles["H2"]))
-    story.append(Paragraph(
-        "Lệnh rẽ nhánh <code>B&lt;cond&gt;</code> (<code>Op = 2'b10</code>) dùng <code>condcheck</code> đối chiếu <code>Cond = Instr[31:28]</code> "
-        "với thanh ghi cờ <code>Flags</code>. Địa chỉ đích tính theo công thức <code>Target = (PC + 8) + (sign_ext(Instr[23:0]) &lt;&lt; 2)</code> "
-        "thông qua <code>RegSrc=2'b01</code> (chọn <code>R15=PC+8</code> vào <code>SrcA</code>), <code>ImmSrc=2'b10</code>, <code>ALUSrc=1</code>, <code>Branch=1</code>. "
-        "Khi lệnh DP ghi vào <code>R15 (Rd == 4'hF)</code>, <code>PCS = ((Rd==4'hF) &amp;&amp; RegW) || Branch</code> nạp <code>Result</code> làm <code>PCNext</code>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Kiểm tra điều kiện (<code>condcheck</code>):</b> Đối chiếu <code>Cond = Instr[31:28]</code> với thanh ghi cờ <code>Flags = {N,Z,C,V}</code>; "
+        "nếu <code>CondEx=0</code> thì chặn toàn bộ <code>RegWrite, MemWrite, PCSrc, FlagWrite</code>.",
+        "<b>Tính địa chỉ nhảy (<code>Op = 2'b10</code>):</b> <code>Target = (PC + 8) + (sign_ext(Instr[23:0]) &lt;&lt; 2)</code> "
+        "nhờ <code>RegSrc=2'b01</code> (chọn <code>R15=PC+8</code> vào <code>SrcA</code>), <code>ImmSrc=2'b10</code>, <code>ALUSrc=1</code>, <code>Branch=1</code>.",
+        "<b>Ghi trực tiếp vào <code>R15 (Rd == 4'hF)</code>:</b> <code>PCS = ((Rd==4'hF) &amp;&amp; RegW) || Branch</code> cho phép lệnh DP ghi <code>Result</code> làm <code>PCNext</code>.",
+    ], styles)
     story.append(make_table(
         ["Mã máy &amp; Lệnh minh họa", "Trạng thái Input trước lệnh", "Xử lý &amp; Output thực tế"],
         [
@@ -959,42 +950,39 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("<i>Bảng 3.2: Kế hoạch đo độ bao phủ 5 hạng mục (33 tiêu chí [MET]).</i>", styles["Caption"]))
 
     story.append(Paragraph("3.3. Kiến trúc Testbench phân tầng thuần SystemVerilog", styles["H2"]))
-    story.append(Paragraph(
-        "Do ModelSim Intel FPGA Starter Edition (10.5b / 20.1) không cấp phép UVM, <code>randomize()</code>, <code>covergroup</code> hay SVA, "
-        "môi trường kiểm chứng trong <code>CLASS.TEAM/testbench/</code> được thiết kế bằng SystemVerilog thuần theo mô hình 5 khối tách biệt trong <code>tb_top.sv</code>:",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Ràng buộc Starter Edition:</b> ModelSim Intel FPGA Starter Edition (10.5b / 20.1) không cấp phép UVM, <code>randomize()</code>, "
+        "<code>covergroup</code> hay SVA.",
+        "<b>Kiến trúc 5 khối tách biệt:</b> Môi trường trong <code>CLASS.TEAM/testbench/</code> viết bằng SystemVerilog thuần, kết nối trong <code>tb_top.sv</code> (Hình 3.1).",
+    ], styles)
     story.append(KeepTogether([
         draw_tb_architecture(),
         Paragraph("<i>Hình 3.1: Sơ đồ kiến trúc môi trường kiểm chứng phân tầng 5 khối (tb_top.sv).</i>", styles["Caption"]),
     ]))
-    for b in [
-        "<b>driver.sv:</b> Sinh xung 100 MHz (<code>#5</code>); <code>load_and_reset()</code> nạp <code>program.dat</code>, <code>dmem_init.dat</code>, xóa <code>rf[0..14]</code> và giữ reset 2 cạnh lên; <code>pulse_mid_reset()</code> bơm xung reset 2 chu kỳ không xóa RF/DMEM.",
+    add_bullets(story, [
+        "<b>driver.sv:</b> Sinh xung 100 MHz (<code>#5</code>); <code>load_and_reset()</code> nạp <code>program.dat</code>, <code>dmem_init.dat</code>, xóa <code>rf[0..14]</code> và giữ reset 2 cạnh lên; <code>pulse_mid_reset()</code> kích reset giữa chừng giữ nguyên RF/DMEM.",
         "<b>monitor.sv:</b> Lấy mẫu không xâm lấn tại <code>negedge clk</code>, giải mã mnemonic qua <code>decode_mnemonic()</code> và xuất <code>waveform_data.csv</code>.",
-        "<b>reference_model.sv:</b> Golden Model độc lập với RTL, duy trì <code>ref_PC, ref_RF[0:14], ref_Flags, ref_DMEM[0:63]</code>, giải mã 15 mã Cond qua <code>eval_cond()</code>.",
-        "<b>scoreboard.sv:</b> Kiểm tra nghiêm ngặt bằng <code>===</code> ở 3 pha: <code>check_pre_commit()</code>, <code>check_post_commit()</code> và <code>check_end_of_test()</code>, xuất <code>simulation.log</code>.",
+        "<b>reference_model.sv:</b> Golden Model độc lập với RTL, duy trì <code>ref_PC, ref_RF[0:14], ref_Flags, ref_DMEM[0:63]</code>, kiểm tra 15 mã Cond qua <code>eval_cond()</code>.",
+        "<b>scoreboard.sv:</b> Đối chiếu nghiêm ngặt bằng <code>===</code> ở 3 pha (<code>check_pre_commit</code>, <code>check_post_commit</code>, <code>check_end_of_test</code>) và xuất <code>simulation.log</code>.",
         "<b>coverage.sv:</b> Đếm 33 tiêu chí <code>[MET]</code> trên 5 hạng mục bằng biến đếm nguyên &amp; bitmask địa chỉ, xuất <code>coverage_summary.txt</code>.",
-    ]:
-        story.append(Paragraph(f"• {b}", styles["Bullet"]))
+    ], styles)
 
     story.append(Paragraph("3.4. Quy ước định thời 2 pha và Khởi tạo trạng thái RegFile", styles["H2"]))
-    story.append(Paragraph(
-        "Chu kỳ clock là 10 ns (cạnh lên 5, 15, 25... ns; cạnh xuống 10, 20, 30... ns). Trong <code>step_and_check_cycle()</code> của <code>tb_top.sv</code>: "
-        "(1) Tại <code>@(negedge clk); #1;</code>, <code>ref_mod.predict_cycle()</code> dự đoán ngõ ra tổ hợp, <code>sb.check_pre_commit()</code> đối chiếu 8 trường tín hiệu và "
-        "<code>cov.sample_cycle()</code> ghi nhận coverage; (2) Tại <code>@(posedge clk); #1;</code>, <code>ref_mod.commit_cycle()</code> cập nhật Golden Model và "
-        "<code>sb.check_post_commit()</code> đối chiếu <code>PC, Flags, RF[Rd], DMEM[word_idx]</code>. Trước mỗi suite, driver xóa <code>rf[0..14]=0</code> và mọi chương trình đều mở đầu bằng <code>SUB R0, R15, R15 (0xE04F000F)</code>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Chu kỳ xung nhịp:</b> Chu kỳ 10 ns (cạnh lên 5, 15, 25... ns; cạnh xuống 10, 20, 30... ns), điều phối qua <code>step_and_check_cycle()</code> trong <code>tb_top.sv</code>.",
+        "<b>Pha 1 – Pre-commit (<code>@(negedge clk); #1;</code>):</b> <code>ref_mod.predict_cycle()</code> dự đoán tổ hợp; <code>sb.check_pre_commit()</code> kiểm tra 8 trường tín hiệu; <code>cov.sample_cycle()</code> ghi nhận coverage.",
+        "<b>Pha 2 – Post-commit (<code>@(posedge clk); #1;</code>):</b> <code>ref_mod.commit_cycle()</code> cập nhật Golden Model; <code>sb.check_post_commit()</code> đối chiếu <code>PC, Flags, RF[Rd], DMEM[word_idx]</code>.",
+        "<b>Khởi tạo RegFile sạch:</b> Trước mỗi suite, driver xóa <code>rf[0..14]=0</code> và mọi chương trình đều mở đầu bằng <code>SUB R0, R15, R15 (0xE04F000F)</code>.",
+    ], styles)
 
     # ==================== CHƯƠNG 4 ====================
     story.append(Paragraph("CHƯƠNG 4: KẾT QUẢ MÔ PHỎNG, WAVEFORM, COVERAGE &amp; QUARTUS", styles["H1"]))
 
     story.append(Paragraph("4.1. Tổng hợp kết quả PASS/FAIL từ ModelSim 2020.1", styles["H2"]))
-    story.append(Paragraph(
-        "Toàn bộ 4 file RTL (<code>project/*.sv</code>) và 7 file testbench (<code>testbench/*.sv</code>) biên dịch sạch bằng lệnh <code>vlog -sv</code> trên "
-        "ModelSim Intel FPGA Edition 2020.1 với <b>0 Errors, 0 Warnings</b>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Kết quả biên dịch:</b> Toàn bộ 4 file RTL (<code>project/*.sv</code>) và 7 file testbench (<code>testbench/*.sv</code>) biên dịch bằng <code>vlog -sv</code> với <b>0 Errors, 0 Warnings</b>.",
+        "<b>Kết quả mô phỏng:</b> Đạt <b>120/120 Unit Tests PASS</b> (<code>MEM[100]=7</code>) và <b>7/7 System Suites PASSED</b> (<b>2.238/2.238 checks, FAIL = 0</b>).",
+    ], styles)
     story.append(make_table(
         ["Bộ kiểm thử", "File chương trình", "Số lệnh*", "Chu kỳ mô phỏng", "Số phép kiểm (Checks)", "Trạng thái"],
         [
@@ -1018,7 +1006,9 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     ))
 
     story.append(Paragraph("4.2. Trích đoạn Log mô phỏng thực tế", styles["H2"]))
-    story.append(Paragraph("Trích đoạn thực tế từ <code>CLASS.TEAM/testbench/results/simulation_transcript.txt</code>:", styles["Body"]))
+    add_bullets(story, [
+        "<b>Nguồn log:</b> Trích trực tiếp từ <code>CLASS.TEAM/testbench/results/simulation_transcript.txt</code> sau khi chạy <code>do run.do</code>.",
+    ], styles)
     log_excerpt = "\n".join([
         "# Errors: 0, Warnings: 0",
         "# UNIT TEST SUMMARY: PASS=120 FAIL=0",
@@ -1052,13 +1042,11 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Spacer(1, 3 * mm))
 
     story.append(Paragraph("4.3. Phân tích 4 hình Waveform thực tế (ModelSim GUI + Bảng giá trị Hex)", styles["H2"]))
-    story.append(Paragraph(
-        "Các hình dưới đây được <b>chụp trực tiếp từ cửa sổ Wave của ModelSim 2020.1 (<code>vsim.wlf</code>)</b> theo từng phân đoạn thời gian thực tế. "
-        "Do khung ngang hiển thị toàn cảnh cả bài test nên một số bus 32-bit bị thu gọn thành <code>000...</code> (và cột giá trị bên trái hiển thị trạng thái "
-        "tại thời điểm cuối mô phỏng <code>Now = 1856 ns</code>). Để bảo đảm đọc chính xác từng bit, ngay dưới mỗi ảnh đều kèm <b>bảng trích giá trị Hex đầy đủ "
-        "tại các chu kỳ trọng tâm từ <code>testbench/results/waveform_data.csv</code></b>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Nguồn ảnh:</b> Chụp trực tiếp từ cửa sổ Wave của ModelSim 2020.1 (<code>vsim.wlf</code>) theo từng phân đoạn thời gian thực tế.",
+        "<b>Lưu ý hiển thị <code>000...</code>:</b> Do khung ngang hiển thị toàn cảnh cả bài test nên bus 32-bit bị thu gọn (và cột giá trị bên trái hiển thị trạng thái cuối tại <code>Now = 1856 ns</code>).",
+        "<b>Bảng Hex đi kèm:</b> Mỗi ảnh kèm bảng trích giá trị Hex 32-bit đầy đủ tại các chu kỳ trọng tâm từ <code>testbench/results/waveform_data.csv</code>.",
+    ], styles)
 
     wave_specs = [
         (
@@ -1066,56 +1054,64 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
             "test_integration",
             [0, 1, 3, 7, 8, 9, 10, 12, 13, 15, 18],
             "Hình 4.1: Ảnh chụp Wave ModelSim GUI của test_integration (19 chu kỳ, t = 1390–1570 ns, 0 failures).",
-            "<b>Phân tích test_integration:</b> CPU khởi đầu tại <code>PC=0x00</code> (c0) với <code>SUB R0,R15,R15</code> đặt <code>R0=0</code>. "
-            "Chuỗi <code>LDR->LDR->ADD->SUB->AND->ORR</code> (c1–c6) truyền liên tiếp dữ liệu giữa các thanh ghi (<code>RegWrite=1</code>). "
-            "Tại c7 (1460 ns), <code>STR</code> bật <code>MemWrite=1</code> ghi <code>0x1E</code> vào <code>DMEM[0x10]</code> và c8 (1470 ns) <code>LDR</code> đọc lại "
-            "<code>0x1E</code> (RAW). <code>SUBS</code> tại c9 đặt <code>Flags=0010 (Z=0)</code> nên <code>BEQ</code> tại c10 có <code>PCSrc=0</code> (Not-Taken); "
-            "<code>SUBS</code> tại c12 đặt <code>Flags=0110 (Z=1)</code> giúp <code>BEQ</code> tại c13 bật <code>PCSrc=1</code> nhảy tới <code>0x3C</code> (bỏ qua bẫy 0x38). "
-            "Cuối cùng <code>B</code> tại c15 nhảy tới <code>0x48</code> và <code>STR</code> ghi sentinel <code>0xA5</code> tại <code>0xFC</code>.",
+            [
+                "<b>Khởi tạo &amp; chuỗi DP (c0–c6):</b> <code>PC=0x00</code> chạy <code>SUB R0,R15,R15</code> đặt <code>R0=0</code>; chuỗi <code>LDR→LDR→ADD→SUB→AND→ORR</code> truyền dữ liệu liên tiếp (<code>RegWrite=1</code>).",
+                "<b>Ghi &amp; đọc lại RAW (c7–c8):</b> Tại c7 (1460 ns), <code>STR</code> bật <code>MemWrite=1</code> ghi <code>0x1E</code> vào <code>DMEM[0x10]</code>; ngay sau đó c8 <code>LDR</code> đọc lại <code>0x1E</code>.",
+                "<b>Nhánh BEQ (c9–c13):</b> <code>SUBS</code> ở c9 đặt <code>Flags=0010 (Z=0)</code> nên c10 <code>BEQ</code> có <code>PCSrc=0</code> (Not-Taken); <code>SUBS</code> ở c12 đặt <code>Flags=0110 (Z=1)</code> nên c13 <code>BEQ</code> bật <code>PCSrc=1</code> nhảy tới <code>0x3C</code> (tránh bẫy 0x38).",
+                "<b>Kết thúc (c15–c18):</b> Lệnh <code>B</code> tại c15 nhảy tới <code>0x48</code> và <code>STR</code> ghi sentinel <code>0xA5</code> tại <code>0xFC</code>.",
+            ],
         ),
         (
             "gui_branch.png",
             "test_branch",
             [4, 5, 8, 10, 11, 13, 17, 20, 23, 26],
             "Hình 4.2: Ảnh chụp Wave ModelSim GUI của test_branch (27 chu kỳ, t = 1100–1360 ns, 0 failures).",
-            "<b>Phân tích test_branch:</b> Tại c4, <code>SUBS R4,R1,R2</code> (5-5=0) đặt <code>Flags=0110 (Z=1)</code> giúp <code>BEQ</code> ở c5 bật "
-            "<code>PCSrc=1</code> nhảy tới <code>0x20</code> (bỏ qua 2 lệnh bẫy). Tại c8 sau phép trừ 5-3=2 (<code>Z=0</code>), <code>BEQ</code> có "
-            "<code>CondEx=0, PCSrc=0</code> đi tuần tự. Các nhánh <code>B</code> (c10), <code>BGE</code> (c11) và <code>BLT</code> (c13) đều nhảy đúng đích. "
-            "Vòng lặp lùi <code>BNE 0x50</code> (c17–c23) lặp 2 lần (<code>PCSrc=1</code> tại c17, c20) và thoát ở lần 3 tại c23 (<code>Z=1 -> CondEx=0, PCSrc=0</code>) trước khi ghi <code>0xA4</code> vào <code>0xFC</code>.",
+            [
+                "<b>BEQ Taken xuôi (c4–c5):</b> <code>SUBS R4,R1,R2</code> (5-5=0) đặt <code>Flags=0110 (Z=1)</code> giúp <code>BEQ</code> ở c5 bật <code>PCSrc=1</code> nhảy tới <code>0x20</code> (bỏ qua 2 lệnh bẫy).",
+                "<b>BEQ Not-Taken (c8):</b> Sau phép trừ 5-3=2 (<code>Z=0</code>), <code>BEQ</code> có <code>CondEx=0, PCSrc=0</code> đi tiếp tuần tự.",
+                "<b>Nhánh đa điều kiện (c10–c13):</b> Các lệnh <code>B</code> (c10), <code>BGE</code> (c11) và <code>BLT</code> (c13) đều đánh giá đúng cờ và nhảy đúng đích.",
+                "<b>Vòng lặp lùi BNE 3 lượt (c17–c26):</b> <code>BNE 0x50</code> nhảy lùi tại c17, c20 (<code>PCSrc=1</code>), thoát ở lượt 3 tại c23 (<code>Z=1 → CondEx=0, PCSrc=0</code>) và ghi <code>0xA4</code> vào <code>0xFC</code>.",
+            ],
         ),
         (
             "gui_memory.png",
             "test_memory",
             [1, 2, 7, 8, 12, 14, 15, 17, 19, 21],
             "Hình 4.3: Ảnh chụp Wave ModelSim GUI của test_memory (22 chu kỳ, t = 860–1070 ns, 0 failures).",
-            "<b>Phân tích test_memory:</b> Ở c1–c4 (870–900 ns), 4 lệnh <code>LDR</code> đọc mẫu khởi tạo (<code>0x00000000, 0xCAFEBABE, 0x12345678, 0xDEADBEEF</code>). "
-            "Ở c7–c10, 4 lệnh <code>STR</code> ghi vào <code>0x10, 0x14, 0x20, 0x24</code>. Ở c12 và c14, CPU thực hiện <b>ghi đè (overwrite)</b> lên "
-            "<code>0x10 (0x0000005A)</code> và <code>0x20 (0xCC796877)</code>. Chuỗi 4 lệnh <code>LDR</code> read-back ở c15–c18 xác nhận cả dữ liệu ghi đè lẫn giữ nguyên "
-            "đều đọc đúng trước khi ghi sentinel <code>0xA3</code>.",
+            [
+                "<b>Đọc mẫu khởi tạo (c1–c4):</b> 4 lệnh <code>LDR</code> (870–900 ns) nạp chính xác <code>0x00000000, 0xCAFEBABE, 0x12345678, 0xDEADBEEF</code> từ <code>dmem_init.dat</code>.",
+                "<b>Ghi 4 địa chỉ DMEM (c7–c10):</b> 4 lệnh <code>STR</code> ghi dữ liệu xuống <code>0x10, 0x14, 0x20, 0x24</code> với <code>MemWrite=1</code>.",
+                "<b>Ghi đè Overwrite (c12, c14):</b> CPU ghi đè giá trị mới lên <code>0x10 (0x0000005A)</code> và <code>0x20 (0xCC796877)</code>.",
+                "<b>Đọc lại RAW &amp; sentinel (c15–c21):</b> 4 lệnh <code>LDR</code> read-back xác nhận đúng cả ô ghi đè lẫn ô giữ nguyên, sau đó ghi sentinel <code>0xA3</code>.",
+            ],
         ),
         (
             "gui_reset_seq.png",
             "test_reset_seq",
             [0, 1, 2, 4, 7, 8, 9, 10, 12, 27],
             "Hình 4.4: Ảnh chụp Wave ModelSim GUI của test_reset_seq (28 chu kỳ gồm 4 chu kỳ reset, t = 1580–1850 ns, 0 failures).",
-            "<b>Phân tích test_reset_seq:</b> Trong 2 chu kỳ c0–c1 (1580–1590 ns), <code>reset=1</code> giữ <code>PC=0x00</code> và <code>Flags=0000</code>. "
-            "Sau khi nhả reset, CPU thực thi 6 chu kỳ (c2–c7) xong lệnh tại <code>PC=0x14</code> (khi đó <code>PC</code> tiến tới <code>0x18</code>, <code>Flags=1000</code> từ lệnh <code>SUBS</code> ở c4, "
-            "và <code>DMEM[0x00]=1</code> từ lệnh <code>STR</code> ở c7). Tại c8–c9 (1660–1670 ns), testbench kích <b>mid-run reset</b> 2 chu kỳ: <code>PC</code> lập tức quay về <code>0x00</code> "
-            "và <code>Flags</code> về <code>0000</code>. Từ c10 (1680 ns) trở đi, CPU khởi động lại sạch từ <code>0x00</code> và chạy đủ 18 lệnh tới sentinel <code>0xA6</code> ở c27.",
+            [
+                "<b>Startup Reset (c0–c1):</b> <code>reset=1</code> trong 2 chu kỳ (1580–1590 ns) giữ <code>PC=0x00</code> và <code>Flags=0000</code>.",
+                "<b>Thực thi 6 chu kỳ đầu (c2–c7):</b> Nhả reset, CPU chạy xong lệnh tại <code>PC=0x14</code> (khi đó <code>PC</code> tiến tới <code>0x18</code>, <code>Flags=1000</code> từ <code>SUBS</code> ở c4, <code>DMEM[0x00]=1</code> từ <code>STR</code> ở c7).",
+                "<b>Mid-run Reset (c8–c9):</b> Kích <code>reset=1</code> trong 2 chu kỳ (1660–1670 ns) đưa ngay <code>PC</code> về <code>0x00</code> và <code>Flags</code> về <code>0000</code>.",
+                "<b>Khởi động lại sạch (c10–c27):</b> Từ 1680 ns, CPU chạy lại đủ 18 lệnh từ <code>0x00</code> tới khi ghi sentinel <code>0xA6</code> ở c27.",
+            ],
         ),
     ]
 
-    for fname, suite_key, indices, cap, desc in wave_specs:
+    for fname, suite_key, indices, cap, desc_bullets in wave_specs:
         img_path = os.path.join(gui_wave_dir, fname)
         rows = ev["csv_by_test"].get(suite_key, [])
         block = [
-            scaled_image(img_path, CONTENT_W, 88 * mm),
+            scaled_image(img_path, CONTENT_W, 80 * mm),
             Paragraph(f"<i>{cap}</i>", styles["Caption"]),
-            Paragraph(desc, styles["Body"]),
         ]
+        for b in desc_bullets:
+            block.append(Paragraph(f"• {b}", styles["Bullet"]))
         if rows:
+            block.append(Spacer(1, 1.5 * mm))
             block.append(build_key_cycle_table(rows, indices, styles))
-            block.append(Spacer(1, 4 * mm))
+            block.append(Spacer(1, 3 * mm))
         story.append(KeepTogether(block))
 
     story.append(Paragraph("4.4. Báo cáo độ bao phủ thực tế (coverage_summary.txt)", styles["H2"]))
@@ -1141,11 +1137,11 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("<i>Bảng 4.2: Thống kê Functional Coverage thực tế từ coverage_summary.txt.</i>", styles["Caption"]))
 
     story.append(Paragraph("4.5. Kết quả tổng hợp phần cứng trên Intel Quartus Prime 20.1", styles["H2"]))
-    story.append(Paragraph(
-        "Trong thư mục <code>ARM_SingleCycle_Quartus/</code>, thiết kế được cấu hình thành project <code>arm_single_cycle.qpf</code> "
-        "(ràng buộc clock 10 ns / 100 MHz trong <code>arm_single_cycle.sdc</code>) nhắm vào FPGA <b>Cyclone V (5CSEMA5F31C6 – DE1-SoC)</b>, Top-Level Entity là <code>top</code>:",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Cấu hình Project:</b> Thư mục <code>ARM_SingleCycle_Quartus/</code> chứa project <code>arm_single_cycle.qpf</code> "
+        "với ràng buộc clock 10 ns / 100 MHz trong <code>arm_single_cycle.sdc</code>.",
+        "<b>Thiết bị đích &amp; Top Entity:</b> Nhắm vào FPGA <b>Cyclone V (5CSEMA5F31C6 – DE1-SoC)</b> với Top-Level Entity là <code>top</code>.",
+    ], styles)
     story.append(make_table(
         ["Thông số tổng hợp", "Giá trị thực tế", "Ghi chú kỹ thuật (Quartus Prime 20.1.0 Build 711 SJ Lite)"],
         [
@@ -1179,45 +1175,44 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("CHƯƠNG 5: PHÁT HIỆN KỸ THUẬT, LỖI ĐÃ XỬ LÝ, MUTATION TESTING &amp; CẢI TIẾN", styles["H1"]))
 
     story.append(Paragraph("5.1. Sai khác tín hiệu MemtoReg của lệnh STR", styles["H2"]))
-    story.append(Paragraph(
-        "Khi đối chiếu chéo giữa <code>single_cycle_arm_ch7.sv</code> (dòng 137), giáo trình Harris &amp; Harris (Bảng 7.2 tr. 400) và Slide 15 của "
-        "<code>ModelSim_Testbench_ARM Tutorial.pdf</code>: Bảng 7.2 ghi <code>MemtoReg = X</code> (don't-care) cho <code>STR</code> vì <code>RegW=0, Branch=0</code>; "
-        "Slide 15 minh họa trực quan <code>0</code>; còn RTL thực tế dòng 137 đặt <code>controls = 10'b1001110100</code> (<code>MemtoReg = 1'b1</code>). "
-        "Vì vậy <code>testbench_arm_control.sv</code> kiểm tra <code>STR MemtoReg === 1'b1</code> để khớp chính xác với RTL gốc.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Giáo trình (Bảng 7.2 tr. 400):</b> Ghi <code>MemtoReg = X</code> (don't-care) cho lệnh <code>STR</code> vì <code>RegW=0, Branch=0</code>.",
+        "<b>Slide Tutorial (Slide 15):</b> Minh họa trực quan giá trị <code>MemtoReg = 0</code>.",
+        "<b>RTL thực tế &amp; xử lý testbench:</b> <code>single_cycle_arm_ch7.sv</code> (dòng 137) đặt <code>controls = 10'b1001110100</code> (<code>MemtoReg = 1'b1</code>); "
+        "vì vậy <code>testbench_arm_control.sv</code> kiểm tra <code>MemtoReg === 1'b1</code> để khớp RTL gốc.",
+    ], styles)
 
     story.append(Paragraph("5.2. Khối regfile không có tín hiệu Reset phần cứng", styles["H2"]))
-    story.append(Paragraph(
-        "Trong <code>single_cycle_arm_ch7.sv</code> (dòng 371–387), <code>regfile</code> chỉ có mảng <code>rf[0:14]</code> ghi đồng bộ ở <code>posedge clk</code> "
-        "mà không có chân <code>reset</code>. Để tránh lan truyền giá trị <code>X</code>, mọi chương trình đều mở đầu bằng <code>SUB R0, R15, R15 (0xE04F000F)</code> "
-        "ép <code>R0 = 0</code>; <code>driver.load_and_reset()</code> xóa sạch <code>rf</code> giữa các suite, riêng <code>pulse_mid_reset()</code> cố ý giữ nguyên "
-        "<code>rf</code> và <code>dmem</code> để kiểm chứng trung thực hành vi reset phần cứng.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Hành vi RTL:</b> <code>regfile</code> (dòng 371–387) chỉ có mảng <code>rf[0:14]</code> ghi đồng bộ ở <code>posedge clk</code>, không có chân <code>reset</code>.",
+        "<b>Tránh lan truyền X:</b> Mọi chương trình đều mở đầu bằng <code>SUB R0, R15, R15 (0xE04F000F)</code> để ép <code>R0 = 0</code>.",
+        "<b>Phân tách trong driver:</b> <code>driver.load_and_reset()</code> xóa sạch <code>rf</code> giữa các suite; riêng <code>pulse_mid_reset()</code> "
+        "cố ý giữ nguyên <code>rf</code> và <code>dmem</code> để kiểm chứng trung thực hành vi phần cứng.",
+    ], styles)
 
     story.append(Paragraph("5.3. Giới hạn bộ mở rộng hằng số extend", styles["H2"]))
-    story.append(Paragraph(
-        "Module <code>extend</code> (dòng 397) chỉ thực hiện <code>2'b00: ExtImm = {24'b0, Instr[7:0]}</code>, bỏ qua 4-bit rotate <code>Instr[11:8]</code> "
-        "của chuẩn ARMv4. Do đó hằng số DP immediate giới hạn trong miền <code>0..255</code>; các hằng số 32-bit biên (<code>0x7FFFFFFF, 0x80000000, 0x55555555, 0xCAFEBABE</code>) "
-        "được nạp qua <code>dmem_init.dat</code> và đọc bằng <code>LDR</code>.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Hạn chế RTL:</b> Module <code>extend</code> (dòng 397) chỉ thực hiện <code>2'b00: ExtImm = {24'b0, Instr[7:0]}</code>, bỏ qua 4-bit rotate <code>Instr[11:8]</code> của chuẩn ARMv4.",
+        "<b>Giải pháp kiểm thử:</b> Hằng số DP immediate giới hạn trong miền <code>0..255</code>; các giá trị biên 32-bit "
+        "(<code>0x7FFFFFFF, 0x80000000, 0x55555555, 0xCAFEBABE</code>) được nạp qua <code>dmem_init.dat</code> và đọc bằng <code>LDR</code>.",
+    ], styles)
 
     story.append(Paragraph("5.4. Các vấn đề thực tế đã xử lý khi triển khai script", styles["H2"]))
-    for b in [
-        "<b>Hành vi [info script] trong ModelSim run.do:</b> Lệnh <code>do run.do</code> gán <code>[info script]</code> thành <code>C:/mtitcl/vsim/vsim</code>; script khắc phục bằng cách kiểm tra <code>*.do</code> kết hợp dò trực tiếp <code>project/single_cycle_arm_ch7.sv</code> và bọc <code>add wave</code> trong <code>if {![batch_mode]}</code>.",
-        "<b>Cảnh báo vsim-7 của imem.sv tại t = 0 ps:</b> Khi chạy <code>tb_top</code> từ thư mục gốc <code>CLASS.TEAM/</code>, <code>imem.sv</code> gọi <code>$readmemh(\"memfile.dat\", RAM)</code> lúc <code>t=0</code> trước khi <code>driver.load_and_reset()</code> nạp trực tiếp <code>program.dat</code> của từng suite; cảnh báo này vô hại vì bộ nhớ được ghi đè sạch ngay trước reset.",
-        "<b>Đồng bộ NativeLink Quartus:</b> Sao chép <code>memfile.dat</code> vào cả thư mục gốc và <code>simulation/modelsim/</code> để NativeLink RTL Simulation và mô phỏng gate-level netlist <code>arm_single_cycle.vo</code> với <code>Waveform.vwf</code> chạy ngay không thiếu file.",
-    ]:
-        story.append(Paragraph(f"• {b}", styles["Bullet"]))
+    add_bullets(story, [
+        "<b>Hành vi <code>[info script]</code> trong <code>run.do</code>:</b> ModelSim gán <code>[info script]</code> thành <code>C:/mtitcl/vsim/vsim</code>; "
+        "script khắc phục bằng dò trực tiếp <code>project/single_cycle_arm_ch7.sv</code> và bọc <code>add wave</code> trong <code>if {![batch_mode]}</code>.",
+        "<b>Cảnh báo <code>vsim-7</code> của <code>imem.sv</code> lúc <code>t = 0 ps</code>:</b> <code>imem.sv</code> đọc <code>memfile.dat</code> trước khi "
+        "<code>driver.load_and_reset()</code> nạp <code>program.dat</code>; cảnh báo này vô hại vì bộ nhớ được ghi đè sạch trước reset.",
+        "<b>Đồng bộ NativeLink Quartus:</b> Sao chép <code>memfile.dat</code> vào cả thư mục gốc và <code>simulation/modelsim/</code> "
+        "để RTL Simulation và gate-level <code>arm_single_cycle.vo</code> với <code>Waveform.vwf</code> chạy ngay không lỗi thiếu file.",
+    ], styles)
 
     story.append(Paragraph("5.5. Thực nghiệm chèn lỗi có chủ đích (Mutation Testing — theo Slide 34 ARM_Build 2.pdf)", styles["H2"]))
-    story.append(Paragraph(
-        "Nhằm chứng minh Scoreboard và Unit Tests thực sự phát hiện được sai hỏng phần cứng chứ không phải PASS giả, nhóm đã thực hiện chèn độc lập "
-        "<b>3 lỗi có chủ đích</b> vào bản sao tạm cô lập (<i>RTL gốc trong CLASS.TEAM/project/ hoàn toàn không bị thay đổi</i>) và chạy kiểm chứng trên ModelSim 20.1:",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Mục đích thực nghiệm:</b> Chứng minh Scoreboard và Unit Tests thực sự phát hiện được sai hỏng RTL chứ không phải PASS giả.",
+        "<b>Nguyên tắc cô lập RTL:</b> Chèn độc lập <b>3 lỗi đột biến</b> trên bản sao tạm trong ModelSim 2020.1 "
+        "(<i>RTL gốc trong <code>CLASS.TEAM/project/</code> hoàn toàn không bị sửa đổi</i>).",
+    ], styles)
     if ev["mutations"]:
         mut_rows = [
             [m["id"], m["title"], m["unit"], m["tb"], m["verdict"]]
@@ -1251,13 +1246,14 @@ def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""
     story.append(Paragraph("CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG DẪN TÁI LẬP MÔ PHỎNG", styles["H1"]))
 
     story.append(Paragraph("6.1. Kết luận", styles["H2"]))
-    story.append(Paragraph(
-        "Đồ án đã hoàn thành toàn diện việc phân tích lý thuyết, lập kế hoạch kiểm thử, xây dựng môi trường kiểm chứng phân tầng SystemVerilog "
-        "cho bộ xử lý ARMv4 Single-Cycle (7 lệnh cơ bản) và tổng hợp phần cứng trên Intel Quartus Prime 20.1. Kết quả đạt <b>120/120 Unit Tests PASS</b>, "
-        "<b>7/7 System Suites PASSED</b> với <b>2.238/2.238 phép so sánh (FAIL = 0)</b>, <b>33/33 tiêu chí Functional Coverage (100.0%)</b>, "
-        "<b>3/3 Mutation Testing KILLED</b>, 4 giản đồ sóng thực tế kèm bảng giá trị Hex, và <b>1.741 ALMs / 2.307 registers</b> trên Cyclone V.",
-        styles["Body"],
-    ))
+    add_bullets(story, [
+        "<b>Môi trường kiểm chứng:</b> Hoàn thành phân tích lý thuyết, lập kế hoạch kiểm thử và xây dựng testbench phân tầng "
+        "SystemVerilog thuần (<code>Driver – Monitor – Golden RefModel – Scoreboard – Coverage</code>) cho CPU ARMv4 Single-Cycle 7 lệnh cơ bản.",
+        "<b>Kết quả mô phỏng ModelSim 2020.1:</b> Đạt <b>120/120 Unit Tests PASS</b> (<code>MEM[100]=7</code>) và <b>7/7 System Suites PASSED</b> "
+        "với <b>2.238/2.238 phép so sánh (FAIL = 0)</b>, kèm 4 giản đồ sóng ModelSim GUI thực tế và bảng giá trị Hex từng chu kỳ.",
+        "<b>Coverage &amp; Mutation Testing:</b> Đạt <b>33/33 tiêu chí Functional Coverage (100.0%)</b> và bắt gọn <b>3/3 lỗi đột biến KILLED</b>.",
+        "<b>Tổng hợp Intel Quartus Prime 20.1:</b> Tổng hợp thành công trên FPGA Cyclone V với <b>1.741 ALMs</b>, <b>1.448 ALUTs</b> và <b>2.307 registers</b>.",
+    ], styles)
 
     story.append(Paragraph("6.2. Hướng dẫn tái lập mô phỏng từ đầu", styles["H2"]))
     repro_cmd = "\n".join([

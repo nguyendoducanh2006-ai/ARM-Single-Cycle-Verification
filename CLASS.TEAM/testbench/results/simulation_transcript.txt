@@ -276,6 +276,5 @@
 #    Time: 1856 ns  Iteration: 0  Instance: /tb_top
 # Break in Module tb_top at testbench/tb_top.sv line 357
 # Stopped at testbench/tb_top.sv line 357
-# End time: 07:57:09 on Dec 03,2026, Elapsed time: 0:00:01
+# End time: 07:57:09 # End time: 08:32:48 on Dec 03,2026, Elapsed time: 0:54:12
 # Errors: 0, Warnings: 3
-#  quit -f
