@@ -1,6 +1,6 @@
 # ARM Single-Cycle Processor — Design Verification Project
 
-Dự án kiểm chứng thiết kế (**Design Verification**) cho bộ xử lý **ARM Single-Cycle 32-bit** (dựa trên *Digital Design and Computer Architecture – ARM Edition*, Chương 5–7), sử dụng **SystemVerilog**, **ModelSim Intel FPGA (10.5b / 20.1)** và hỗ trợ tổng hợp/mô phỏng trên **Intel Quartus Prime 20.1**.
+Dự án kiểm chứng thiết kế (**Design Verification**) cho bộ xử lý **ARM Single-Cycle 32-bit** (dựa trên *Digital Design and Computer Architecture – ARM Edition*, Chương 5–7), sử dụng **SystemVerilog thuần** và **ModelSim Intel FPGA (10.5b / 20.1)**.
 
 - **Sinh viên thực hiện:** Nguyễn Đỗ Đức Anh (MSSV: `24020383`) — Trường Đại học Công nghệ, ĐHQGHN (UET)
 - **Học phần:** Thiết kế số và Vi xử lý (`ELT3103 5`) — **GVHD:** TS. Vũ Quốc Tuấn
@@ -25,23 +25,14 @@ Dự án kiểm chứng thiết kế (**Design Verification**) cho bộ xử lý
 
 ```text
 TKS_PROJECT/
-├── ELT3103_5_TEAM12/                   # Thư mục chuẩn nộp bài cuối kỳ
+├── ELT3103_5_TEAM12/                   # Thư mục dự án kiểm chứng & nộp bài
 │   ├── project/                        # RTL thiết kế (single_cycle_arm_ch7.sv, imem.sv, dmem.sv, top.sv, memfile.dat)
 │   ├── testbench/                      # Môi trường kiểm chứng (Driver, Monitor, RefModel, Scoreboard, Coverage, Unit Tests)
 │   │   ├── tests/                      # 7 bộ kịch bản kiểm thử (.asm, .dat, dmem_init.dat)
-│   │   └── results/                    # Log PASS/FAIL, coverage_summary.txt, CSV & waveform (.wlf, .png)
+│   │   └── results/                    # Log PASS/FAIL, coverage_summary.txt, CSV & waveform (.wlf, 7 ảnh .png)
 │   ├── run.do                          # Script chạy tự động toàn bộ Unit Tests + 7 Test Suites trên ModelSim
 │   └── NguyenDoDucAnh.pdf              # Báo cáo tổng kết đồ án (19 trang tiếng Việt kèm ảnh ModelSim GUI thật)
-├── ARM_SingleCycle_Quartus/            # Project Intel Quartus Prime 20.1 độc lập (Cyclone V, SDC, VWF, NativeLink)
-├── report_tools/                       # Công cụ chỉnh sửa thông tin cá nhân & tự động xuất PDF/ZIP + kiểm tra mã máy
-│   ├── config.json                     # Cấu hình tên lớp, nhóm, họ tên SV, MSSV, GVHD
-│   ├── generate_uet_report.py          # Tạo báo cáo NguyenDoDucAnh.pdf từ kết quả mô phỏng & ảnh ModelSim GUI thật
-│   ├── generate_study_guide.py         # Tạo tài liệu ôn tập & giải thích mã Assembly từng dòng
-│   ├── verify_asm.py                   # Trình giải mã & kiểm chứng mã máy độc lập bằng Python
-│   └── rebuild_submission.ps1          # Tự động cập nhật PDF & đóng gói lại ELT3103_5_TEAM12.zip
-├── NguyenDoDucAnh.pdf                  # Bản báo cáo đồ án PDF hoàn chỉnh
-├── Tai_Lieu_On_Tap_ARM_Single_Cycle.pdf# Tài liệu hệ thống kiến thức, sơ đồ khối & giải thích 7 bộ test
-└── project/                            # Đề bài, hướng dẫn ModelSim Tutorial & ảnh cấu trúc mẫu
+└── README.md                           # Tài liệu mô tả dự án và hướng dẫn chạy
 ```
 
 ---
@@ -75,7 +66,7 @@ Môi trường được thiết kế bằng **SystemVerilog thuần** (100% tư�
 | **Tổng cộng (`tb_top`)** | **7 / 7 Suites** | **2.238 / 2.238 PASS (`0 FAILURES`)**, **Coverage 33 / 33 (100%)** |
 
 ### Kiểm chứng độ nhạy bắt lỗi (Mutation Testing — 3 / 3 KILLED)
-Thực hiện trên bản sao cô lập qua `python report_tools/run_mutation_tests.py` (không sửa RTL gốc; log đầy đủ tại `ELT3103_5_TEAM12/testbench/results/mutation_test_summary.txt`):
+Thực hiện chèn 3 đột biến có chủ đích trên bản sao RTL cô lập (RTL gốc giữ nguyên; log đầy đủ tại `ELT3103_5_TEAM12/testbench/results/mutation_test_summary.txt`):
 - **`M1_SUB_AS_ADD`** (`SUB -> ADD`): Unit Test `FAIL=3`, `tb_top` `0/7 passed` (`2602` checks FAIL) → **KILLED**.
 - **`M2_STR_NO_MEMW`** (`STR MemW = 0`): Unit Test `FAIL=2`, `tb_top` `0/7 passed` (`969` checks FAIL) → **KILLED**.
 - **`M3_EQ_INVERTED`** (`EQ: zero -> ~zero`): Unit Test `FAIL=3`, `tb_top` `4/7 passed` (`737` checks FAIL tại `test_textbook, test_branch, test_integration`) → **KILLED**.
@@ -84,20 +75,20 @@ Thực hiện trên bản sao cô lập qua `python report_tools/run_mutation_te
 
 ## 5. Hướng dẫn chạy nhanh
 
-### Chạy mô phỏng ModelSim (tự động)
+### 1. Chế độ Batch CLI (Windows PowerShell / CMD — từ thư mục chứa `ELT3103_5_TEAM12/`)
 ```powershell
 cd ELT3103_5_TEAM12
 vsim -c -do "do run.do; quit -f"
 ```
-Hoặc mở ModelSim GUI, chuyển thư mục về `ELT3103_5_TEAM12/` rồi gõ `do run.do` trong cửa sổ **Transcript** để xem trực tiếp waveform.
 
-### Mở & tổng hợp trên Intel Quartus Prime 20.1
-1. Mở file `ARM_SingleCycle_Quartus/arm_single_cycle.qpf`.
-2. Chạy **Processing → Start → Start Analysis & Synthesis** (`Ctrl+K`).
-3. Xem sơ đồ mạch tại **Tools → Netlist Viewers → RTL Viewer**, hoặc mở `Waveform.vwf` chọn **Simulation → Run Functional Simulation**.
+### 2. Chế độ ModelSim GUI (cửa sổ Transcript)
+1. Mở ModelSim → **File → Change Directory** chọn thư mục `ELT3103_5_TEAM12/`.
+2. Gõ tại dấu nhắc `ModelSim>` trong cửa sổ **Transcript**:
+```tcl
+do run.do
+```
 
-### Cập nhật thông tin cá nhân và tạo lại PDF / file ZIP nộp bài
-Chỉnh sửa các trường trong `report_tools/config.json`, sau đó chạy:
+### 3. Mở lại waveform đã lưu (PowerShell / CMD đứng trong `ELT3103_5_TEAM12/`)
 ```powershell
-powershell -ExecutionPolicy Bypass -File report_tools\rebuild_submission.ps1
+vsim -view testbench/results/waveforms/vsim.wlf
 ```

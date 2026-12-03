@@ -1,5 +1,10 @@
-# Copyrighted textbook PDF (exclude from public repository)
-project/book.pdf
+# Local-only folders & reference documents (kept on disk, excluded from GitHub)
+/ARM_SingleCycle_Quartus/
+/document/
+/project/
+/report_tools/
+/Tai_Lieu_On_Tap_ARM_Single_Cycle.pdf
+/NguyenDoDucAnh.pdf
 
 # Generated submission archive
 *.zip
@@ -11,21 +16,9 @@ work/
 transcript
 **/wlft*
 
-# Python caches & temporary mutation workspace
+# Python caches
 **/__pycache__/
 *.pyc
-report_tools/_mut_tmp/
-
-# Quartus Prime generated build & simulation artifacts
-ARM_SingleCycle_Quartus/db/
-ARM_SingleCycle_Quartus/incremental_db/
-ARM_SingleCycle_Quartus/output_files/
-ARM_SingleCycle_Quartus/simulation/qsim/
-ARM_SingleCycle_Quartus/simulation/modelsim/*.vo
-ARM_SingleCycle_Quartus/simulation/modelsim/*.sft
-ARM_SingleCycle_Quartus/simulation/modelsim/*.xrf
-ARM_SingleCycle_Quartus/sim_results/
-ARM_SingleCycle_Quartus/*.qws
 
 # OS / Editor backups
 *.bak
