@@ -2,6 +2,9 @@
 
 Dự án kiểm chứng thiết kế (**Design Verification**) cho bộ xử lý **ARM Single-Cycle 32-bit** (dựa trên *Digital Design and Computer Architecture – ARM Edition*, Chương 5–7), sử dụng **SystemVerilog**, **ModelSim Intel FPGA (10.5b / 20.1)** và hỗ trợ tổng hợp/mô phỏng trên **Intel Quartus Prime 20.1**.
 
+- **Sinh viên thực hiện:** Nguyễn Đỗ Đức Anh (MSSV: `24020383`) — Trường Đại học Công nghệ, ĐHQGHN (UET)
+- **Học phần:** Thiết kế số và Vi xử lý (`ELT3103 5`) — **GVHD:** TS. Vũ Quốc Tuấn
+
 ---
 
 ## 1. Tập lệnh hỗ trợ (7 nhóm lệnh cơ bản)
@@ -28,14 +31,15 @@ TKS_PROJECT/
 │   │   ├── tests/                      # 7 bộ kịch bản kiểm thử (.asm, .dat, dmem_init.dat)
 │   │   └── results/                    # Log PASS/FAIL, coverage_summary.txt, CSV & waveform (.wlf, .png)
 │   ├── run.do                          # Script chạy tự động toàn bộ Unit Tests + 7 Test Suites trên ModelSim
-│   └── HoTenSV.pdf                     # Báo cáo tổng kết đồ án (14 trang tiếng Việt kèm waveform thực tế)
+│   └── NguyenDoDucAnh.pdf              # Báo cáo tổng kết đồ án (17 trang tiếng Việt kèm ảnh ModelSim GUI thật)
 ├── ARM_SingleCycle_Quartus/            # Project Intel Quartus Prime 20.1 độc lập (Cyclone V, SDC, VWF, NativeLink)
 ├── report_tools/                       # Công cụ chỉnh sửa thông tin cá nhân & tự động xuất PDF/ZIP + kiểm tra mã máy
 │   ├── config.json                     # Cấu hình tên lớp, nhóm, họ tên SV, MSSV, GVHD
-│   ├── generate_report.py              # Tạo báo cáo HoTenSV.pdf từ kết quả mô phỏng thực tế
+│   ├── generate_uet_report.py          # Tạo báo cáo NguyenDoDucAnh.pdf từ kết quả mô phỏng & ảnh ModelSim GUI thật
 │   ├── generate_study_guide.py         # Tạo tài liệu ôn tập & giải thích mã Assembly từng dòng
 │   ├── verify_asm.py                   # Trình giải mã & kiểm chứng mã máy độc lập bằng Python
 │   └── rebuild_submission.ps1          # Tự động cập nhật PDF & đóng gói lại CLASS.TEAM.zip
+├── NguyenDoDucAnh.pdf                  # Bản báo cáo đồ án PDF hoàn chỉnh
 ├── Tai_Lieu_On_Tap_ARM_Single_Cycle.pdf# Tài liệu hệ thống kiến thức, sơ đồ khối & giải thích 7 bộ test
 └── project/                            # Đề bài, hướng dẫn ModelSim Tutorial & ảnh cấu trúc mẫu
 ```

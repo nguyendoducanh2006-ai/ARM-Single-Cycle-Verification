@@ -51,19 +51,20 @@ Get-ChildItem -LiteralPath $TargetDir -Filter "*.pdf" -File | ForEach-Object {
     }
 }
 
-# Generate PDF report
-$GenScript = Join-Path $PSScriptRoot "generate_report.py"
+# Generate PDF report using the UET report generator
+$GenScript = Join-Path $PSScriptRoot "generate_uet_report.py"
 if (-not (Test-Path -LiteralPath $GenScript)) {
     throw "Report generator not found: $GenScript"
 }
 
-Write-Host "[rebuild] Generating PDF report '$PdfName' in '$TargetDir'..."
-& python $GenScript --config $ConfigPath --project-dir $TargetDir
-if ($LASTEXITCODE -ne 0) {
-    throw "generate_report.py failed with exit code $LASTEXITCODE"
-}
-
 $PdfPath = Join-Path $TargetDir $PdfName
+$RootPdfPath = Join-Path $RootDir $PdfName
+Write-Host "[rebuild] Generating PDF report '$PdfName' in '$TargetDir'..."
+& python $GenScript --config $ConfigPath --project-dir $TargetDir --out $PdfPath
+if ($LASTEXITCODE -ne 0) {
+    throw "generate_uet_report.py failed with exit code $LASTEXITCODE"
+}
+Copy-Item -LiteralPath $PdfPath -Destination $RootPdfPath -Force
 $RequiredItems = @(
     (Join-Path $TargetDir "project"),
     (Join-Path $TargetDir "testbench"),
@@ -111,6 +112,8 @@ with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compressle
             dirs[:] = sorted([d for d in dirs if d.lower() not in excluded_dir_names])
             for f in sorted(files):
                 if dname == "project" and f.lower() in excluded_project_files:
+                    continue
+                if f.lower().startswith("wlft"):
                     continue
                 full = os.path.join(root, f)
                 rel = os.path.relpath(full, target_dir).replace("\\", "/")

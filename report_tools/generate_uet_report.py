@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 r"""
-Tạo báo cáo đồ án UET cải tiến: D:\TKS_PROJECT\NguyenThaiSon.pdf
+Tạo báo cáo đồ án UET: D:\TKS_PROJECT\NguyenDoDucAnh.pdf
 Giữ nguyên toàn bộ điểm mạnh từ bản dự thảo của người dùng (thông tin UET,
 bố cục 6 chương, phân tích Input-Control-Output, ảnh chụp ModelSim GUI thật,
 số liệu Quartus Prime 20.1), đồng thời khắc phục triệt để các điểm yếu:
@@ -15,7 +15,9 @@ số liệu Quartus Prime 20.1), đồng thời khắc phục triệt để các
   - Bổ sung Mục 5.5 Thực nghiệm Mutation Testing (3/3 KILLED — Slide 34).
 """
 
+import argparse
 import csv
+import json
 import os
 import re
 from xml.sax.saxutils import escape
@@ -537,7 +539,7 @@ def draw_cover_page(canvas, doc):
     canvas.restoreState()
 
 
-def draw_body_page(canvas, doc):
+def draw_body_page(canvas, doc, cfg):
     canvas.saveState()
     canvas.setStrokeColor(BORDER)
     canvas.setLineWidth(0.5)
@@ -546,8 +548,12 @@ def draw_body_page(canvas, doc):
     canvas.setFont("Arial-Italic", 8.0)
     canvas.setFillColor(MUTED)
     canvas.drawString(MARGIN_L, PAGE_H - 11.2 * mm, "Báo cáo Kiểm chứng ARM Single-Cycle (ELT3103 5)")
-    canvas.drawRightString(PAGE_W - MARGIN_R, PAGE_H - 11.2 * mm, "Nguyễn Thái Sơn (24020631)")
-    canvas.drawString(MARGIN_L, 8.2 * mm, "Trường Đại học Công nghệ – ĐHQGHN (UET)")
+    canvas.drawRightString(
+        PAGE_W - MARGIN_R,
+        PAGE_H - 11.2 * mm,
+        f"{cfg.get('student_name', 'Nguyễn Đỗ Đức Anh')} ({cfg.get('student_id', '24020383')})",
+    )
+    canvas.drawString(MARGIN_L, 8.2 * mm, cfg.get("university", "Trường Đại học Công nghệ – ĐHQGHN (UET)"))
     canvas.drawRightString(PAGE_W - MARGIN_R, 8.2 * mm, f"Trang {doc.page}")
     canvas.restoreState()
 
@@ -555,14 +561,29 @@ def draw_body_page(canvas, doc):
 # ---------------------------------------------------------------------------
 # Main Story Builder
 # ---------------------------------------------------------------------------
-def build_report():
+def build_report(config_path: str = "", project_dir: str = "", out_pdf: str = ""):
     register_fonts()
     styles = build_styles()
 
-    root_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    project_dir = os.path.join(root_dir, "CLASS.TEAM")
-    gui_wave_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelsim_gui_waves")
-    out_pdf = os.path.join(root_dir, "NguyenThaiSon.pdf")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    root_dir = os.path.abspath(os.path.join(script_dir, ".."))
+    if not config_path:
+        config_path = os.path.join(script_dir, "config.json")
+    with open(config_path, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+
+    if not project_dir:
+        project_dir = os.path.join(root_dir, "CLASS.TEAM")
+    gui_wave_dir = os.path.join(script_dir, "modelsim_gui_waves")
+    if not out_pdf:
+        out_pdf = os.path.join(root_dir, cfg.get("output_pdf_filename", "NguyenDoDucAnh.pdf"))
+
+    student_name = cfg.get("student_name", "Nguyễn Đỗ Đức Anh")
+    student_id = cfg.get("student_id", "24020383")
+    instructor = cfg.get("instructor", "TS. Vũ Quốc Tuấn")
+    course = cfg.get("course", "Thiết kế số và Vi xử lý (ELT3103 5)")
+    university = cfg.get("university", "Trường Đại học Công nghệ – ĐHQGHN (UET)")
+    report_date = cfg.get("date", "Hà Nội, ngày 01 tháng 12 năm 2026")
 
     ev = load_evidence(project_dir)
 
@@ -573,14 +594,14 @@ def build_report():
         rightMargin=MARGIN_R,
         topMargin=MARGIN_T,
         bottomMargin=MARGIN_B,
-        title="Báo cáo Đồ án Thiết kế số và Vi xử lý - Nguyễn Thái Sơn (24020631)",
-        author="Nguyễn Thái Sơn",
+        title=f"Báo cáo Đồ án Thiết kế số và Vi xử lý - {student_name} ({student_id})",
+        author=student_name,
     )
     frame_cover = Frame(MARGIN_L, MARGIN_B, CONTENT_W, PAGE_H - MARGIN_T - MARGIN_B, id="cover")
     frame_body = Frame(MARGIN_L, MARGIN_B, CONTENT_W, PAGE_H - MARGIN_T - MARGIN_B, id="body")
     doc.addPageTemplates([
         PageTemplate(id="Cover", frames=[frame_cover], onPage=draw_cover_page),
-        PageTemplate(id="Body", frames=[frame_body], onPage=draw_body_page),
+        PageTemplate(id="Body", frames=[frame_body], onPage=lambda c, d: draw_body_page(c, d, cfg)),
     ])
 
     story = []
@@ -588,7 +609,7 @@ def build_report():
     # ==================== TRANG BÌA ====================
     story.append(Spacer(1, 10 * mm))
     story.append(Paragraph("ĐẠI HỌC QUỐC GIA HÀ NỘI<br/>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ", styles["CoverSchool"]))
-    story.append(Paragraph("HỌC PHẦN: THIẾT KẾ SỐ VÀ VI XỬ LÝ (ELT3103 5)", styles["CoverCourse"]))
+    story.append(Paragraph(f"HỌC PHẦN: {escape(course.upper())}", styles["CoverCourse"]))
     story.append(Spacer(1, 8 * mm))
     story.append(Paragraph(
         "BÁO CÁO ĐỒ ÁN HỌC PHẦN<br/>THIẾT KẾ MÔI TRƯỜNG KIỂM CHỨNG (DESIGN VERIFICATION)<br/>VÀ TỔNG HỢP PHẦN CỨNG",
@@ -603,14 +624,14 @@ def build_report():
     story.append(Spacer(1, 8 * mm))
 
     cover_rows = [
-        ["Trường / Khoa", "Trường Đại học Công nghệ – ĐHQGHN (UET)"],
-        ["Học phần", "Thiết kế số và Vi xử lý (ELT3103 5)"],
-        ["Giảng viên hướng dẫn", "TS. Vũ Quốc Tuấn"],
-        ["Sinh viên thực hiện", "Nguyễn Thái Sơn"],
-        ["Mã số sinh viên", "24020631"],
+        ["Trường / Khoa", escape(university)],
+        ["Học phần", escape(course)],
+        ["Giảng viên hướng dẫn", escape(instructor)],
+        ["Sinh viên thực hiện", escape(student_name)],
+        ["Mã số sinh viên", escape(student_id)],
         ["Công cụ mô phỏng & tổng hợp", "ModelSim Intel FPGA 2020.1 & Intel Quartus Prime 20.1 Lite"],
         ["Tài liệu nền tảng", "Harris & Harris – Digital Design and Computer Architecture (ARM Ed.), Ch. 5–7"],
-        ["Ngày hoàn thành", "Hà Nội, ngày 01 tháng 12 năm 2026"],
+        ["Ngày hoàn thành", escape(report_date)],
     ]
     story.append(make_table(["Thông tin đồ án", "Chi tiết"], cover_rows, [54 * mm, CONTENT_W - 54 * mm], styles))
     story.append(Spacer(1, 8 * mm))
@@ -734,10 +755,17 @@ def build_report():
     story.append(Spacer(1, 3 * mm))
 
     story.append(Paragraph("1.3. Tổng quan kiến trúc phần cứng (DUT) và Phân loại tín hiệu", styles["H2"]))
-    story.append(KeepTogether([
-        draw_top_architecture(),
-        Paragraph("<i>Hình 1.1: Sơ đồ phân cấp và kết nối module đỉnh top = arm + imem + dmem.</i>", styles["Caption"]),
-    ]))
+    rtl_img = os.path.join(gui_wave_dir, "quartus_rtl_viewer.png")
+    if os.path.isfile(rtl_img):
+        story.append(KeepTogether([
+            scaled_image(rtl_img, CONTENT_W, 95 * mm),
+            Paragraph("<i>Hình 1.1: Ảnh chụp sơ đồ phần cứng RTL Viewer từ Intel Quartus Prime 20.1 (top = arm + imem + dmem).</i>", styles["Caption"]),
+        ]))
+    else:
+        story.append(KeepTogether([
+            draw_top_architecture(),
+            Paragraph("<i>Hình 1.1: Sơ đồ phân cấp và kết nối module đỉnh top = arm + imem + dmem.</i>", styles["Caption"]),
+        ]))
 
     story.append(make_table(
         ["File / Module", "Vai trò chức năng", "Giao diện chính &amp; Ghi chú kỹ thuật"],
@@ -1014,6 +1042,13 @@ def build_report():
         "# OVERALL VERIFICATION STATUS: PASS (0 FAILURES)",
     ])
     story.append(make_code_box(log_excerpt, styles))
+    trans_img = os.path.join(gui_wave_dir, "modelsim_transcript.png")
+    if os.path.isfile(trans_img):
+        story.append(Spacer(1, 3 * mm))
+        story.append(KeepTogether([
+            scaled_image(trans_img, CONTENT_W, 85 * mm),
+            Paragraph("<i>Hình 4.0: Ảnh chụp cửa sổ Transcript thực tế trên ModelSim 2020.1 sau khi chạy do run.do.</i>", styles["Caption"]),
+        ]))
     story.append(Spacer(1, 3 * mm))
 
     story.append(Paragraph("4.3. Phân tích 4 hình Waveform thực tế (ModelSim GUI + Bảng giá trị Hex)", styles["H2"]))
@@ -1129,6 +1164,16 @@ def build_report():
         "(R0, R2, R3, R4, R5, R7, R8) nên Quartus tự động tối ưu loại bỏ các thanh ghi không sử dụng.</i>",
         styles["Caption"],
     ))
+    for qimg_name, qcap in [
+        ("quartus_summary.png", "Ảnh chụp Analysis & Synthesis Summary trên Intel Quartus Prime 20.1."),
+        ("quartus_vwf.png", "Ảnh chụp mô phỏng dạng sóng chức năng Waveform.vwf trên Intel Quartus Prime 20.1."),
+    ]:
+        qimg_path = os.path.join(gui_wave_dir, qimg_name)
+        if os.path.isfile(qimg_path):
+            story.append(KeepTogether([
+                scaled_image(qimg_path, CONTENT_W, 85 * mm),
+                Paragraph(f"<i>{qcap}</i>", styles["Caption"]),
+            ]))
 
     # ==================== CHƯƠNG 5 ====================
     story.append(Paragraph("CHƯƠNG 5: PHÁT HIỆN KỸ THUẬT, LỖI ĐÃ XỬ LÝ, MUTATION TESTING &amp; CẢI TIẾN", styles["H1"]))
@@ -1245,4 +1290,9 @@ def build_report():
 
 
 if __name__ == "__main__":
-    build_report()
+    parser = argparse.ArgumentParser(description="Generate UET ARM Single-Cycle PDF report.")
+    parser.add_argument("--config", default="", help="Path to config.json")
+    parser.add_argument("--project-dir", default="", help="Path to CLASS.TEAM folder")
+    parser.add_argument("--out", default="", help="Output PDF path")
+    args = parser.parse_args()
+    build_report(config_path=args.config, project_dir=args.project_dir, out_pdf=args.out)
