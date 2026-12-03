@@ -1,0 +1,203 @@
+========================================================================
+ARM SINGLE-CYCLE CPU VERIFICATION LOG (scoreboard.sv)
+========================================================================
+
+--- [TEST START] test_textbook (t=0 ns) ---
+  [PASS] test_textbook cyc=0 t=26 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_textbook cyc=1 t=36 ns: NextPC=0x00000008 Flags=0000 R2=0x00000005
+  [PASS] test_textbook cyc=2 t=46 ns: NextPC=0x0000000c Flags=0000 R3=0x0000000c
+  [PASS] test_textbook cyc=3 t=56 ns: NextPC=0x00000010 Flags=0000 R7=0x00000003
+  [PASS] test_textbook cyc=4 t=66 ns: NextPC=0x00000014 Flags=0000 R4=0x00000007
+  [PASS] test_textbook cyc=5 t=76 ns: NextPC=0x00000018 Flags=0000 R5=0x00000004
+  [PASS] test_textbook cyc=6 t=86 ns: NextPC=0x0000001c Flags=0000 R5=0x0000000b
+  [PASS] test_textbook cyc=7 t=96 ns: NextPC=0x00000020 Flags=0010 R8=0x00000008
+  [PASS] test_textbook cyc=8 t=106 ns: NextPC=0x00000024 Flags=0010
+  [PASS] test_textbook cyc=9 t=116 ns: NextPC=0x00000028 Flags=0010 R8=0x00000005
+  [PASS] test_textbook cyc=10 t=126 ns: NextPC=0x00000030 Flags=0010
+  [PASS] test_textbook cyc=11 t=136 ns: NextPC=0x00000034 Flags=1000 R8=0xfffffffe
+  [PASS] test_textbook cyc=12 t=146 ns: NextPC=0x00000038 Flags=1000 R7=0x0000000c
+  [PASS] test_textbook cyc=13 t=156 ns: NextPC=0x0000003c Flags=1000 R7=0x00000007
+  [PASS] test_textbook cyc=14 t=166 ns: NextPC=0x00000040 Flags=1000 DMEM[0x60]=0x00000007
+  [PASS] test_textbook cyc=15 t=176 ns: NextPC=0x00000044 Flags=1000 R2=0x00000007
+  [PASS] test_textbook cyc=16 t=186 ns: NextPC=0x0000004c Flags=1000
+  [PASS] test_textbook cyc=17 t=196 ns: NextPC=0x00000058 Flags=1000
+  [PASS] test_textbook cyc=18 t=206 ns: NextPC=0x0000005c Flags=1000 DMEM[0x64]=0x00000007
+[PASS] test_textbook: 19 cycles, 264/264 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+--- [TEST START] test_add_sub (t=206 ns) ---
+  [PASS] test_add_sub cyc=0 t=236 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_add_sub cyc=1 t=246 ns: NextPC=0x00000008 Flags=0000 R1=0x00000000
+  [PASS] test_add_sub cyc=2 t=256 ns: NextPC=0x0000000c Flags=0000 R2=0x7fffffff
+  [PASS] test_add_sub cyc=3 t=266 ns: NextPC=0x00000010 Flags=0000 R3=0x80000000
+  [PASS] test_add_sub cyc=4 t=276 ns: NextPC=0x00000014 Flags=0000 R4=0xffffffff
+  [PASS] test_add_sub cyc=5 t=286 ns: NextPC=0x00000018 Flags=0000 R5=0x00000001
+  [PASS] test_add_sub cyc=6 t=296 ns: NextPC=0x0000001c Flags=0000 R6=0xfffffffb
+  [PASS] test_add_sub cyc=7 t=306 ns: NextPC=0x00000020 Flags=0000 R7=0x00000005
+  [PASS] test_add_sub cyc=8 t=316 ns: NextPC=0x00000024 Flags=0100 R8=0x00000000
+  [PASS] test_add_sub cyc=9 t=326 ns: NextPC=0x00000028 Flags=0000 R9=0x00000005
+  [PASS] test_add_sub cyc=10 t=336 ns: NextPC=0x0000002c Flags=0110 R10=0x00000000
+  [PASS] test_add_sub cyc=11 t=346 ns: NextPC=0x00000030 Flags=0110 R8=0x00000000
+  [PASS] test_add_sub cyc=12 t=356 ns: NextPC=0x00000034 Flags=0110 R9=0x00000000
+  [PASS] test_add_sub cyc=13 t=366 ns: NextPC=0x00000038 Flags=0110 R10=0x00000000
+  [PASS] test_add_sub cyc=14 t=376 ns: NextPC=0x0000003c Flags=0110 R11=0x00000005
+  [PASS] test_add_sub cyc=15 t=386 ns: NextPC=0x00000040 Flags=0110 R12=0xfffffffb
+  [PASS] test_add_sub cyc=16 t=396 ns: NextPC=0x00000044 Flags=1000 R8=0xffffffff
+  [PASS] test_add_sub cyc=17 t=406 ns: NextPC=0x00000048 Flags=1000 DMEM[0x20]=0xffffffff
+  [PASS] test_add_sub cyc=18 t=416 ns: NextPC=0x0000004c Flags=1001 R9=0x80000000
+  [PASS] test_add_sub cyc=19 t=426 ns: NextPC=0x00000050 Flags=1001 DMEM[0x24]=0x80000000
+  [PASS] test_add_sub cyc=20 t=436 ns: NextPC=0x00000054 Flags=0011 R10=0x7fffffff
+  [PASS] test_add_sub cyc=21 t=446 ns: NextPC=0x00000058 Flags=0011 DMEM[0x28]=0x7fffffff
+  [PASS] test_add_sub cyc=22 t=456 ns: NextPC=0x0000005c Flags=0011 R11=0xfffffffe
+  [PASS] test_add_sub cyc=23 t=466 ns: NextPC=0x00000060 Flags=0011 R12=0x7fffffff
+  [PASS] test_add_sub cyc=24 t=476 ns: NextPC=0x00000064 Flags=0011 DMEM[0x2c]=0x7fffffff
+  [PASS] test_add_sub cyc=25 t=486 ns: NextPC=0x00000068 Flags=0110 R8=0x00000000
+  [PASS] test_add_sub cyc=26 t=496 ns: NextPC=0x0000006c Flags=0110 DMEM[0x30]=0x00000000
+  [PASS] test_add_sub cyc=27 t=506 ns: NextPC=0x00000070 Flags=0010 R9=0x00000009
+  [PASS] test_add_sub cyc=28 t=516 ns: NextPC=0x00000074 Flags=0010 DMEM[0x34]=0x00000009
+  [PASS] test_add_sub cyc=29 t=526 ns: NextPC=0x00000078 Flags=0010 R14=0x000000a1
+  [PASS] test_add_sub cyc=30 t=536 ns: NextPC=0x0000007c Flags=0010 DMEM[0xfc]=0x000000a1
+[PASS] test_add_sub: 31 cycles, 389/389 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+--- [TEST START] test_logic (t=536 ns) ---
+  [PASS] test_logic cyc=0 t=566 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_logic cyc=1 t=576 ns: NextPC=0x00000008 Flags=0000 R1=0x00000000
+  [PASS] test_logic cyc=2 t=586 ns: NextPC=0x0000000c Flags=0000 R2=0xffffffff
+  [PASS] test_logic cyc=3 t=596 ns: NextPC=0x00000010 Flags=0000 R3=0x55555555
+  [PASS] test_logic cyc=4 t=606 ns: NextPC=0x00000014 Flags=0000 R4=0xaaaaaaaa
+  [PASS] test_logic cyc=5 t=616 ns: NextPC=0x00000018 Flags=0000 R5=0x00000001
+  [PASS] test_logic cyc=6 t=626 ns: NextPC=0x0000001c Flags=0000 R6=0x80000000
+  [PASS] test_logic cyc=7 t=636 ns: NextPC=0x00000020 Flags=0000 R7=0x0f0f0f0f
+  [PASS] test_logic cyc=8 t=646 ns: NextPC=0x00000024 Flags=0100 R8=0x00000000
+  [PASS] test_logic cyc=9 t=656 ns: NextPC=0x00000028 Flags=1000 R9=0xffffffff
+  [PASS] test_logic cyc=10 t=666 ns: NextPC=0x0000002c Flags=0100 R10=0x00000000
+  [PASS] test_logic cyc=11 t=676 ns: NextPC=0x00000030 Flags=1000 R11=0xffffffff
+  [PASS] test_logic cyc=12 t=686 ns: NextPC=0x00000034 Flags=1000 R12=0x00000001
+  [PASS] test_logic cyc=13 t=696 ns: NextPC=0x00000038 Flags=1000 R8=0x80000000
+  [PASS] test_logic cyc=14 t=706 ns: NextPC=0x0000003c Flags=1000 R9=0x80000001
+  [PASS] test_logic cyc=15 t=716 ns: NextPC=0x00000040 Flags=1000 R10=0x0000000f
+  [PASS] test_logic cyc=16 t=726 ns: NextPC=0x00000044 Flags=1000 R11=0x0f0f0fff
+  [PASS] test_logic cyc=17 t=736 ns: NextPC=0x00000048 Flags=0100 R12=0x00000000
+  [PASS] test_logic cyc=18 t=746 ns: NextPC=0x0000004c Flags=0000 R12=0x000000aa
+  [PASS] test_logic cyc=19 t=756 ns: NextPC=0x00000050 Flags=0000 R8=0x55555555
+  [PASS] test_logic cyc=20 t=766 ns: NextPC=0x00000054 Flags=0000 R9=0xaaaaaaaa
+  [PASS] test_logic cyc=21 t=776 ns: NextPC=0x00000058 Flags=0000 DMEM[0x20]=0x55555555
+  [PASS] test_logic cyc=22 t=786 ns: NextPC=0x0000005c Flags=0000 DMEM[0x24]=0xaaaaaaaa
+  [PASS] test_logic cyc=23 t=796 ns: NextPC=0x00000060 Flags=0000 DMEM[0x28]=0x0000000f
+  [PASS] test_logic cyc=24 t=806 ns: NextPC=0x00000064 Flags=0000 DMEM[0x2c]=0x0f0f0fff
+  [PASS] test_logic cyc=25 t=816 ns: NextPC=0x00000068 Flags=0000 DMEM[0x30]=0x000000aa
+  [PASS] test_logic cyc=26 t=826 ns: NextPC=0x0000006c Flags=0000 R14=0x000000a2
+  [PASS] test_logic cyc=27 t=836 ns: NextPC=0x00000070 Flags=0000 DMEM[0xfc]=0x000000a2
+[PASS] test_logic: 28 cycles, 359/359 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+--- [TEST START] test_memory (t=836 ns) ---
+  [PASS] test_memory cyc=0 t=866 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_memory cyc=1 t=876 ns: NextPC=0x00000008 Flags=0000 R1=0x00000000
+  [PASS] test_memory cyc=2 t=886 ns: NextPC=0x0000000c Flags=0000 R2=0xcafebabe
+  [PASS] test_memory cyc=3 t=896 ns: NextPC=0x00000010 Flags=0000 R3=0x12345678
+  [PASS] test_memory cyc=4 t=906 ns: NextPC=0x00000014 Flags=0000 R4=0xdeadbeef
+  [PASS] test_memory cyc=5 t=916 ns: NextPC=0x00000018 Flags=0000 R5=0x00000020
+  [PASS] test_memory cyc=6 t=926 ns: NextPC=0x0000001c Flags=0000 R6=0xcafebabf
+  [PASS] test_memory cyc=7 t=936 ns: NextPC=0x00000020 Flags=0000 DMEM[0x10]=0xcafebabe
+  [PASS] test_memory cyc=8 t=946 ns: NextPC=0x00000024 Flags=0000 DMEM[0x14]=0x12345678
+  [PASS] test_memory cyc=9 t=956 ns: NextPC=0x00000028 Flags=0000 DMEM[0x20]=0xdeadbeef
+  [PASS] test_memory cyc=10 t=966 ns: NextPC=0x0000002c Flags=0000 DMEM[0x24]=0xcafebabf
+  [PASS] test_memory cyc=11 t=976 ns: NextPC=0x00000030 Flags=0000 R7=0x0000005a
+  [PASS] test_memory cyc=12 t=986 ns: NextPC=0x00000034 Flags=0000 DMEM[0x10]=0x0000005a
+  [PASS] test_memory cyc=13 t=996 ns: NextPC=0x00000038 Flags=0000 R8=0xcc796877
+  [PASS] test_memory cyc=14 t=1006 ns: NextPC=0x0000003c Flags=0000 DMEM[0x20]=0xcc796877
+  [PASS] test_memory cyc=15 t=1016 ns: NextPC=0x00000040 Flags=0000 R9=0x0000005a
+  [PASS] test_memory cyc=16 t=1026 ns: NextPC=0x00000044 Flags=0000 R10=0x12345678
+  [PASS] test_memory cyc=17 t=1036 ns: NextPC=0x00000048 Flags=0000 R11=0xcc796877
+  [PASS] test_memory cyc=18 t=1046 ns: NextPC=0x0000004c Flags=0000 R12=0xcafebabf
+  [PASS] test_memory cyc=19 t=1056 ns: NextPC=0x00000050 Flags=0110 R13=0x00000000
+  [PASS] test_memory cyc=20 t=1066 ns: NextPC=0x00000054 Flags=0110 R14=0x000000a3
+  [PASS] test_memory cyc=21 t=1076 ns: NextPC=0x00000058 Flags=0110 DMEM[0xfc]=0x000000a3
+[PASS] test_memory: 22 cycles, 299/299 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+--- [TEST START] test_branch (t=1076 ns) ---
+  [PASS] test_branch cyc=0 t=1106 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_branch cyc=1 t=1116 ns: NextPC=0x00000008 Flags=0000 R1=0x00000005
+  [PASS] test_branch cyc=2 t=1126 ns: NextPC=0x0000000c Flags=0000 R2=0x00000005
+  [PASS] test_branch cyc=3 t=1136 ns: NextPC=0x00000010 Flags=0000 R3=0x00000000
+  [PASS] test_branch cyc=4 t=1146 ns: NextPC=0x00000014 Flags=0110 R4=0x00000000
+  [PASS] test_branch cyc=5 t=1156 ns: NextPC=0x00000020 Flags=0110
+  [PASS] test_branch cyc=6 t=1166 ns: NextPC=0x00000024 Flags=0110 R3=0x00000001
+  [PASS] test_branch cyc=7 t=1176 ns: NextPC=0x00000028 Flags=0010 R4=0x00000002
+  [PASS] test_branch cyc=8 t=1186 ns: NextPC=0x0000002c Flags=0010
+  [PASS] test_branch cyc=9 t=1196 ns: NextPC=0x00000030 Flags=0010 R3=0x00000003
+  [PASS] test_branch cyc=10 t=1206 ns: NextPC=0x00000038 Flags=0010
+  [PASS] test_branch cyc=11 t=1216 ns: NextPC=0x00000040 Flags=0010
+  [PASS] test_branch cyc=12 t=1226 ns: NextPC=0x00000044 Flags=1000 R4=0xfffffffc
+  [PASS] test_branch cyc=13 t=1236 ns: NextPC=0x0000004c Flags=1000
+  [PASS] test_branch cyc=14 t=1246 ns: NextPC=0x00000050 Flags=1000 R5=0x00000003
+  [PASS] test_branch cyc=15 t=1256 ns: NextPC=0x00000054 Flags=1000 R3=0x0000000d
+  [PASS] test_branch cyc=16 t=1266 ns: NextPC=0x00000058 Flags=0010 R5=0x00000002
+  [PASS] test_branch cyc=17 t=1276 ns: NextPC=0x00000050 Flags=0010
+  [PASS] test_branch cyc=18 t=1286 ns: NextPC=0x00000054 Flags=0010 R3=0x00000017
+  [PASS] test_branch cyc=19 t=1296 ns: NextPC=0x00000058 Flags=0010 R5=0x00000001
+  [PASS] test_branch cyc=20 t=1306 ns: NextPC=0x00000050 Flags=0010
+  [PASS] test_branch cyc=21 t=1316 ns: NextPC=0x00000054 Flags=0010 R3=0x00000021
+  [PASS] test_branch cyc=22 t=1326 ns: NextPC=0x00000058 Flags=0110 R5=0x00000000
+  [PASS] test_branch cyc=23 t=1336 ns: NextPC=0x0000005c Flags=0110
+  [PASS] test_branch cyc=24 t=1346 ns: NextPC=0x00000060 Flags=0110 DMEM[0x00]=0x00000021
+  [PASS] test_branch cyc=25 t=1356 ns: NextPC=0x00000064 Flags=0110 R14=0x000000a4
+  [PASS] test_branch cyc=26 t=1366 ns: NextPC=0x00000068 Flags=0110 DMEM[0xfc]=0x000000a4
+[PASS] test_branch: 27 cycles, 339/339 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+--- [TEST START] test_integration (t=1366 ns) ---
+  [PASS] test_integration cyc=0 t=1396 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_integration cyc=1 t=1406 ns: NextPC=0x00000008 Flags=0000 R1=0x00000014
+  [PASS] test_integration cyc=2 t=1416 ns: NextPC=0x0000000c Flags=0000 R2=0x0000000f
+  [PASS] test_integration cyc=3 t=1426 ns: NextPC=0x00000010 Flags=0000 R3=0x00000023
+  [PASS] test_integration cyc=4 t=1436 ns: NextPC=0x00000014 Flags=0000 R4=0x0000001e
+  [PASS] test_integration cyc=5 t=1446 ns: NextPC=0x00000018 Flags=0000 R5=0x0000000e
+  [PASS] test_integration cyc=6 t=1456 ns: NextPC=0x0000001c Flags=0000 R6=0x0000001e
+  [PASS] test_integration cyc=7 t=1466 ns: NextPC=0x00000020 Flags=0000 DMEM[0x10]=0x0000001e
+  [PASS] test_integration cyc=8 t=1476 ns: NextPC=0x00000024 Flags=0000 R7=0x0000001e
+  [PASS] test_integration cyc=9 t=1486 ns: NextPC=0x00000028 Flags=0010 R8=0x0000000a
+  [PASS] test_integration cyc=10 t=1496 ns: NextPC=0x0000002c Flags=0010
+  [PASS] test_integration cyc=11 t=1506 ns: NextPC=0x00000030 Flags=0010 R7=0x00000028
+  [PASS] test_integration cyc=12 t=1516 ns: NextPC=0x00000034 Flags=0110 R9=0x00000000
+  [PASS] test_integration cyc=13 t=1526 ns: NextPC=0x0000003c Flags=0110
+  [PASS] test_integration cyc=14 t=1536 ns: NextPC=0x00000040 Flags=0110 DMEM[0x14]=0x00000028
+  [PASS] test_integration cyc=15 t=1546 ns: NextPC=0x00000048 Flags=0110
+  [PASS] test_integration cyc=16 t=1556 ns: NextPC=0x0000004c Flags=0110 R10=0x00000028
+  [PASS] test_integration cyc=17 t=1566 ns: NextPC=0x00000050 Flags=0110 R14=0x000000a5
+  [PASS] test_integration cyc=18 t=1576 ns: NextPC=0x00000054 Flags=0110 DMEM[0xfc]=0x000000a5
+[PASS] test_integration: 19 cycles, 265/265 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+--- [TEST START] test_reset_seq (t=1576 ns) ---
+[PASS] test_reset_seq: StartupReset verified (PC=0x00000000, Flags=0000)
+  [PASS] test_reset_seq cyc=0 t=1606 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_reset_seq cyc=1 t=1616 ns: NextPC=0x00000008 Flags=0000 R1=0x00000001
+  [PASS] test_reset_seq cyc=2 t=1626 ns: NextPC=0x0000000c Flags=1000 R2=0xffffffff
+  [PASS] test_reset_seq cyc=3 t=1636 ns: NextPC=0x00000010 Flags=1000 R2=0x00000003
+  [PASS] test_reset_seq cyc=4 t=1646 ns: NextPC=0x00000014 Flags=1000 R3=0x00000006
+  [PASS] test_reset_seq cyc=5 t=1656 ns: NextPC=0x00000018 Flags=1000 DMEM[0x00]=0x00000001
+[INFO] test_reset_seq: Before mid-run reset PC=0x00000018 Flags=1000; pulsing reset for 2 cycles
+[PASS] test_reset_seq: MidRunReset verified (PC=0x00000000, Flags=0000)
+  [PASS] test_reset_seq cyc=6 t=1686 ns: NextPC=0x00000004 Flags=0000 R0=0x00000000
+  [PASS] test_reset_seq cyc=7 t=1696 ns: NextPC=0x00000008 Flags=0000 R1=0x00000001
+  [PASS] test_reset_seq cyc=8 t=1706 ns: NextPC=0x0000000c Flags=1000 R2=0xffffffff
+  [PASS] test_reset_seq cyc=9 t=1716 ns: NextPC=0x00000010 Flags=1000 R2=0x00000003
+  [PASS] test_reset_seq cyc=10 t=1726 ns: NextPC=0x00000014 Flags=1000 R3=0x00000006
+  [PASS] test_reset_seq cyc=11 t=1736 ns: NextPC=0x00000018 Flags=1000 DMEM[0x00]=0x00000001
+  [PASS] test_reset_seq cyc=12 t=1746 ns: NextPC=0x0000001c Flags=1000 DMEM[0x04]=0x00000003
+  [PASS] test_reset_seq cyc=13 t=1756 ns: NextPC=0x00000020 Flags=1000 DMEM[0x08]=0x00000006
+  [PASS] test_reset_seq cyc=14 t=1766 ns: NextPC=0x00000024 Flags=1000 R4=0x0000000a
+  [PASS] test_reset_seq cyc=15 t=1776 ns: NextPC=0x00000028 Flags=1000 DMEM[0x0c]=0x0000000a
+  [PASS] test_reset_seq cyc=16 t=1786 ns: NextPC=0x0000002c Flags=1000 R5=0x0000000f
+  [PASS] test_reset_seq cyc=17 t=1796 ns: NextPC=0x00000030 Flags=1000 DMEM[0x10]=0x0000000f
+  [PASS] test_reset_seq cyc=18 t=1806 ns: NextPC=0x00000034 Flags=1000 R6=0x00000006
+  [PASS] test_reset_seq cyc=19 t=1816 ns: NextPC=0x00000038 Flags=1000 R7=0x00000015
+  [PASS] test_reset_seq cyc=20 t=1826 ns: NextPC=0x0000003c Flags=1000 R8=0x00000005
+  [PASS] test_reset_seq cyc=21 t=1836 ns: NextPC=0x00000040 Flags=1000 R9=0x000000a5
+  [PASS] test_reset_seq cyc=22 t=1846 ns: NextPC=0x00000044 Flags=1000 R14=0x000000a6
+  [PASS] test_reset_seq cyc=23 t=1856 ns: NextPC=0x00000048 Flags=1000 DMEM[0xfc]=0x000000a6
+[PASS] test_reset_seq: 24 cycles, 323/323 checks passed (RF[0..14] & DMEM[0..63] exact match)
+
+========================================================================
+TOTAL TEST SUITES: 7/7 PASSED
+TOTAL CHECKS:      2238 (PASS=2238, FAIL=0)
+OVERALL VERIFICATION STATUS: PASS (0 FAILURES)
+========================================================================

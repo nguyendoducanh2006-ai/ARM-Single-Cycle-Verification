@@ -1,0 +1,3 @@
+QUARTUS_VERSION = "20.1"
+DATE = "20:35:00 December 01, 2026"
+PROJECT_REVISION = "arm_single_cycle"

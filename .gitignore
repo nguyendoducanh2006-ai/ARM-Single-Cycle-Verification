@@ -1,0 +1,35 @@
+# Copyrighted textbook PDF (exclude from public repository)
+project/book.pdf
+
+# Generated submission archive
+*.zip
+
+# ModelSim compiled libraries, transcripts & WLF temp locks
+**/work/
+work/
+**/transcript
+transcript
+**/wlft*
+
+# Python caches & temporary mutation workspace
+**/__pycache__/
+*.pyc
+report_tools/_mut_tmp/
+
+# Quartus Prime generated build & simulation artifacts
+ARM_SingleCycle_Quartus/db/
+ARM_SingleCycle_Quartus/incremental_db/
+ARM_SingleCycle_Quartus/output_files/
+ARM_SingleCycle_Quartus/simulation/qsim/
+ARM_SingleCycle_Quartus/simulation/modelsim/*.vo
+ARM_SingleCycle_Quartus/simulation/modelsim/*.sft
+ARM_SingleCycle_Quartus/simulation/modelsim/*.xrf
+ARM_SingleCycle_Quartus/sim_results/
+ARM_SingleCycle_Quartus/*.qws
+
+# OS / Editor backups
+*.bak
+*.tmp
+*.log~
+.DS_Store
+Thumbs.db

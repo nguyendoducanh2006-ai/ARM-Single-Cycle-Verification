@@ -1,0 +1,280 @@
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 07:38:27 on Dec 03,2026
+# vlog -reportprogress 300 -sv -work work project/single_cycle_arm_ch7.sv project/imem.sv project/dmem.sv project/top.sv 
+# -- Compiling module arm
+# -- Compiling module controller
+# -- Compiling module decoder
+# -- Compiling module condlogic
+# -- Compiling module condcheck
+# -- Compiling module datapath
+# -- Compiling module alu
+# -- Compiling module regfile
+# -- Compiling module extend
+# -- Compiling module adder
+# -- Compiling module flopr
+# -- Compiling module flopenr
+# -- Compiling module mux2
+# -- Compiling module imem
+# -- Compiling module dmem
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+# End time: 07:38:27 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 07:38:27 on Dec 03,2026
+# vlog -reportprogress 300 -sv -work work testbench/testbench_arm_control.sv testbench/driver.sv testbench/monitor.sv testbench/reference_model.sv testbench/scoreboard.sv testbench/coverage.sv testbench/tb_top.sv 
+# -- Compiling module testbench_arm_control
+# -- Compiling module driver
+# -- Compiling module monitor
+# -- Compiling module reference_model
+# -- Compiling module scoreboard
+# -- Compiling module coverage
+# -- Compiling module tb_top
+# 
+# Top level modules:
+# 	testbench_arm_control
+# 	tb_top
+# End time: 07:38:27 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" -L ../work ../work.testbench_arm_control "+AUTO_FINISH" -wlf ../testbench/results/waveforms/control_unit.wlf 
+# Start time: 07:38:28 on Dec 03,2026
+# Loading sv_std.std
+# Loading ../work.testbench_arm_control
+# Loading ../work.top
+# Loading ../work.arm
+# Loading ../work.controller
+# Loading ../work.decoder
+# Loading ../work.condlogic
+# Loading ../work.flopenr
+# Loading ../work.condcheck
+# Loading ../work.datapath
+# Loading ../work.mux2
+# Loading ../work.flopr
+# Loading ../work.adder
+# Loading ../work.regfile
+# Loading ../work.extend
+# Loading ../work.alu
+# Loading ../work.imem
+# Loading ../work.dmem
+# ARM DECODER / CONTROL UNIT UNIT TESTS
+# [PASS] ADD immediate ALUControl actual=00 expected=00
+# [PASS] ADD immediate FlagW actual=00 expected=00
+# [PASS] ADD immediate RegW actual=1 expected=1
+# [PASS] ADD immediate MemW actual=0 expected=0
+# [PASS] ADD immediate ALUSrc actual=1 expected=1
+# [PASS] SUB immediate ALUControl actual=01 expected=01
+# [PASS] SUB immediate FlagW actual=00 expected=00
+# [PASS] SUB immediate RegW actual=1 expected=1
+# [PASS] SUB immediate MemW actual=0 expected=0
+# [PASS] SUB immediate ALUSrc actual=1 expected=1
+# [PASS] AND immediate ALUControl actual=10 expected=10
+# [PASS] AND immediate FlagW actual=00 expected=00
+# [PASS] AND immediate RegW actual=1 expected=1
+# [PASS] AND immediate MemW actual=0 expected=0
+# [PASS] AND immediate ALUSrc actual=1 expected=1
+# [PASS] ORR immediate ALUControl actual=11 expected=11
+# [PASS] ORR immediate FlagW actual=00 expected=00
+# [PASS] ORR immediate RegW actual=1 expected=1
+# [PASS] ORR immediate MemW actual=0 expected=0
+# [PASS] ORR immediate ALUSrc actual=1 expected=1
+# [PASS] ADD register ALUControl actual=00 expected=00
+# [PASS] ADD register FlagW actual=00 expected=00
+# [PASS] ADD register RegW actual=1 expected=1
+# [PASS] ADD register MemW actual=0 expected=0
+# [PASS] ADD register ALUSrc actual=0 expected=0
+# [PASS] SUB register ALUControl actual=01 expected=01
+# [PASS] SUB register FlagW actual=00 expected=00
+# [PASS] SUB register RegW actual=1 expected=1
+# [PASS] SUB register MemW actual=0 expected=0
+# [PASS] SUB register ALUSrc actual=0 expected=0
+# [PASS] AND register ALUControl actual=10 expected=10
+# [PASS] AND register FlagW actual=00 expected=00
+# [PASS] AND register RegW actual=1 expected=1
+# [PASS] AND register MemW actual=0 expected=0
+# [PASS] AND register ALUSrc actual=0 expected=0
+# [PASS] ORR register ALUControl actual=11 expected=11
+# [PASS] ORR register FlagW actual=00 expected=00
+# [PASS] ORR register RegW actual=1 expected=1
+# [PASS] ORR register MemW actual=0 expected=0
+# [PASS] ORR register ALUSrc actual=0 expected=0
+# [PASS] ADD with S bit ALUControl actual=00 expected=00
+# [PASS] ADD with S bit FlagW actual=11 expected=11
+# [PASS] ADD with S bit RegW actual=1 expected=1
+# [PASS] ADD with S bit MemW actual=0 expected=0
+# [PASS] ADD with S bit ALUSrc actual=1 expected=1
+# [PASS] SUB with S bit ALUControl actual=01 expected=01
+# [PASS] SUB with S bit FlagW actual=11 expected=11
+# [PASS] SUB with S bit RegW actual=1 expected=1
+# [PASS] SUB with S bit MemW actual=0 expected=0
+# [PASS] SUB with S bit ALUSrc actual=1 expected=1
+# [PASS] AND with S bit ALUControl actual=10 expected=10
+# [PASS] AND with S bit FlagW actual=10 expected=10
+# [PASS] AND with S bit RegW actual=1 expected=1
+# [PASS] AND with S bit MemW actual=0 expected=0
+# [PASS] AND with S bit ALUSrc actual=1 expected=1
+# [PASS] LDR RegSrc actual=00 expected=00
+# [PASS] LDR ImmSrc actual=01 expected=01
+# [PASS] LDR ALUSrc actual=1 expected=1
+# [PASS] LDR MemtoReg actual=1 expected=1
+# [PASS] LDR RegW actual=1 expected=1
+# [PASS] LDR MemW actual=0 expected=0
+# [PASS] STR RegSrc actual=10 expected=10
+# [PASS] STR ImmSrc actual=01 expected=01
+# [PASS] STR ALUSrc actual=1 expected=1
+# [PASS] STR MemtoReg actual=1 expected=1
+# [PASS] STR RegW actual=0 expected=0
+# [PASS] STR MemW actual=1 expected=1
+# [PASS] B RegSrc actual=01 expected=01
+# [PASS] B ImmSrc actual=10 expected=10
+# [PASS] B PCS actual=1 expected=1
+# [PASS] B RegW actual=0 expected=0
+# [PASS] DP Rd=15 PCS actual=1 expected=1
+# [PASS] CondCheck EQ Flags=0100 actual=1 expected=1
+# [PASS] CondCheck NE Flags=0100 actual=0 expected=0
+# [PASS] CondCheck CS Flags=0100 actual=0 expected=0
+# [PASS] CondCheck CC Flags=0100 actual=1 expected=1
+# [PASS] CondCheck MI Flags=0100 actual=0 expected=0
+# [PASS] CondCheck PL Flags=0100 actual=1 expected=1
+# [PASS] CondCheck VS Flags=0100 actual=0 expected=0
+# [PASS] CondCheck VC Flags=0100 actual=1 expected=1
+# [PASS] CondCheck HI Flags=0100 actual=0 expected=0
+# [PASS] CondCheck LS Flags=0100 actual=1 expected=1
+# [PASS] CondCheck GE Flags=0100 actual=1 expected=1
+# [PASS] CondCheck LT Flags=0100 actual=0 expected=0
+# [PASS] CondCheck GT Flags=0100 actual=0 expected=0
+# [PASS] CondCheck LE Flags=0100 actual=1 expected=1
+# [PASS] CondCheck AL Flags=0100 actual=1 expected=1
+# [CPU] t=30000 PC=00000004 Instr=e2802005 ALU=00000005 RegWrite=1 MemWrite=0
+# [PASS] CondCheck EQ Flags=0010 actual=0 expected=0
+# [PASS] CondCheck NE Flags=0010 actual=1 expected=1
+# [PASS] CondCheck CS Flags=0010 actual=1 expected=1
+# [PASS] CondCheck CC Flags=0010 actual=0 expected=0
+# [PASS] CondCheck HI Flags=0010 actual=1 expected=1
+# [PASS] CondCheck LS Flags=0010 actual=0 expected=0
+# [PASS] CondCheck GE Flags=0010 actual=1 expected=1
+# [PASS] CondCheck LT Flags=0010 actual=0 expected=0
+# [PASS] CondCheck GT Flags=0010 actual=1 expected=1
+# [PASS] CondCheck LE Flags=0010 actual=0 expected=0
+# [CPU] t=40000 PC=00000008 Instr=e280300c ALU=0000000c RegWrite=1 MemWrite=0
+# [PASS] CondCheck AL Flags=0010 actual=1 expected=1
+# [PASS] CondCheck MI Flags=1001 actual=1 expected=1
+# [PASS] CondCheck PL Flags=1001 actual=0 expected=0
+# [PASS] CondCheck VS Flags=1001 actual=1 expected=1
+# [PASS] CondCheck VC Flags=1001 actual=0 expected=0
+# [PASS] CondCheck GE Flags=1001 actual=1 expected=1
+# [PASS] CondCheck LT Flags=1001 actual=0 expected=0
+# [PASS] CondCheck GT Flags=1001 actual=1 expected=1
+# [PASS] CondCheck LE Flags=1001 actual=0 expected=0
+# [PASS] Ctrl ADD RegWrite actual=1 expected=1
+# [PASS] Ctrl ADD MemWrite actual=0 expected=0
+# [PASS] Ctrl ADD ALUSrc actual=1 expected=1
+# [PASS] Ctrl ADD MemtoReg actual=0 expected=0
+# [PASS] Ctrl ADD ALUControl actual=00 expected=00
+# [CPU] t=50000 PC=0000000c Instr=e2437009 ALU=00000003 RegWrite=1 MemWrite=0
+# [PASS] Ctrl LDR RegWrite actual=1 expected=1
+# [PASS] Ctrl LDR MemWrite actual=0 expected=0
+# [PASS] Ctrl LDR MemtoReg actual=1 expected=1
+# [PASS] Ctrl STR RegWrite actual=0 expected=0
+# [PASS] Ctrl STR MemWrite actual=1 expected=1
+# [PASS] Ctrl B PCSrc actual=1 expected=1
+# [PASS] Ctrl B RegWrite actual=0 expected=0
+# [PASS] Ctrl ADDEQ (Z=0) RegWrite actual=0 expected=0
+# [PASS] Ctrl ADDNE (Z=0) RegWrite actual=1 expected=1
+# UNIT TEST SUMMARY: PASS=120 FAIL=0
+# All decoder, condition-checker and controller tests passed.
+# [CPU] t=60000 PC=00000010 Instr=e1874002 ALU=00000007 RegWrite=1 MemWrite=0
+# [CPU] t=70000 PC=00000014 Instr=e0035004 ALU=00000004 RegWrite=1 MemWrite=0
+# [CPU] t=80000 PC=00000018 Instr=e0855004 ALU=0000000b RegWrite=1 MemWrite=0
+# [CPU] t=90000 PC=0000001c Instr=e0558007 ALU=00000008 RegWrite=1 MemWrite=0
+# [CPU] t=100000 PC=00000020 Instr=0a00000c ALU=00000058 RegWrite=0 MemWrite=0
+# [CPU] t=110000 PC=00000024 Instr=e0538004 ALU=00000005 RegWrite=1 MemWrite=0
+# [CPU] t=120000 PC=00000028 Instr=aa000000 ALU=00000030 RegWrite=0 MemWrite=0
+# [CPU] t=130000 PC=00000030 Instr=e0578002 ALU=fffffffe RegWrite=1 MemWrite=0
+# [CPU] t=140000 PC=00000034 Instr=b2857001 ALU=0000000c RegWrite=1 MemWrite=0
+# [CPU] t=150000 PC=00000038 Instr=e0477002 ALU=00000007 RegWrite=1 MemWrite=0
+# [CPU] t=160000 PC=0000003c Instr=e5837054 ALU=00000060 RegWrite=0 MemWrite=1
+# [STORE] address=96 (0x00000060), data=7 (0x00000007)
+# [CPU] t=170000 PC=00000040 Instr=e5902060 ALU=00000060 RegWrite=1 MemWrite=0
+# [CPU] t=180000 PC=00000044 Instr=e08ff000 ALU=0000004c RegWrite=1 MemWrite=0
+# [CPU] t=190000 PC=0000004c Instr=ea000001 ALU=00000058 RegWrite=0 MemWrite=0
+# [CPU] t=200000 PC=00000058 Instr=e5802064 ALU=00000064 RegWrite=0 MemWrite=1
+# [STORE] address=100 (0x00000064), data=7 (0x00000007)
+# [PASS] FULL CPU PROGRAM: MEM[100] = 7
+# ** Note: $finish    : D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv(373)
+#    Time: 200 ns  Iteration: 1  Instance: /testbench_arm_control
+# Break in NamedBeginStat CHECK_CPU_STORES at D:/TKS_PROJECT/CLASS.TEAM/testbench/testbench_arm_control.sv line 373
+# End time: 07:38:35 on Dec 03,2026, Elapsed time: 0:00:07
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" -lib work work.tb_top -wlf testbench/results/waveforms/vsim.wlf 
+# Start time: 07:38:36 on Dec 03,2026
+# Loading sv_std.std
+# Loading work.tb_top
+# Loading work.top
+# Loading work.arm
+# Loading work.controller
+# Loading work.decoder
+# Loading work.condlogic
+# Loading work.flopenr
+# Loading work.condcheck
+# Loading work.datapath
+# Loading work.mux2
+# Loading work.flopr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.extend
+# Loading work.alu
+# Loading work.imem
+# Loading work.dmem
+# Loading work.driver
+# Loading work.monitor
+# Loading work.reference_model
+# Loading work.scoreboard
+# Loading work.coverage
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: testbench/results/waveforms/vsim.wlf
+#           File in use by: Lenovo  Hostname: CASACNUOC  ProcessID: 5660
+#           Attempting to use alternate WLF file "testbench/results/waveforms/wlft668r0t".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: testbench/results/waveforms/vsim.wlf
+#           Using alternate file: testbench/results/waveforms/wlft668r0t
+# ** Warning: (vsim-7) Failed to open readmem file "memfile.dat" in read mode.
+# No such file or directory. (errno = ENOENT)    : project/imem.sv(11)
+#    Time: 0 ps  Iteration: 0  Instance: /tb_top/dut/imem
+# 
+# --- [TEST START] test_textbook (t=0 ns) ---
+# [PASS] test_textbook: 19 cycles, 264/264 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# 
+# --- [TEST START] test_add_sub (t=206 ns) ---
+# [PASS] test_add_sub: 31 cycles, 389/389 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# 
+# --- [TEST START] test_logic (t=536 ns) ---
+# [PASS] test_logic: 28 cycles, 359/359 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# 
+# --- [TEST START] test_memory (t=836 ns) ---
+# [PASS] test_memory: 22 cycles, 299/299 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# 
+# --- [TEST START] test_branch (t=1076 ns) ---
+# [PASS] test_branch: 27 cycles, 339/339 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# 
+# --- [TEST START] test_integration (t=1366 ns) ---
+# [PASS] test_integration: 19 cycles, 265/265 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# 
+# --- [TEST START] test_reset_seq (t=1576 ns) ---
+# [PASS] test_reset_seq: StartupReset verified (PC=0x00000000, Flags=0000)
+# [INFO] test_reset_seq: Before mid-run reset PC=0x00000018 Flags=1000; pulsing reset for 2 cycles
+# [PASS] test_reset_seq: MidRunReset verified (PC=0x00000000, Flags=0000)
+# [PASS] test_reset_seq: 24 cycles, 323/323 checks passed (RF[0..14] & DMEM[0..63] exact match)
+# [COVERAGE] Report written to testbench/results/coverage_summary.txt: 33/33 items met (100.0%)
+# 
+# ========================================================================
+# TOTAL TEST SUITES: 7/7 PASSED
+# TOTAL CHECKS:      2238 (PASS=2238, FAIL=0)
+# OVERALL VERIFICATION STATUS: PASS (0 FAILURES)
+# ========================================================================
+# ** Note: $finish    : testbench/tb_top.sv(357)
+#    Time: 1856 ns  Iteration: 0  Instance: /tb_top
+# Break in Module tb_top at testbench/tb_top.sv line 357
+wave zoom range 1076ns 1366ns
+# {1076 ns} {1366 ns}
+wave zoom range 1076ns 1366ns
+# {1076 ns} {1366 ns}

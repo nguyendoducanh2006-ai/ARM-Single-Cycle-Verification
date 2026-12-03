@@ -1,0 +1,17 @@
+{
+  "_comment_edit_guide": "Chỉnh sửa các trường thông tin cá nhân bên dưới rồi chạy `powershell -ExecutionPolicy Bypass -File D:\\TKS_PROJECT\\report_tools\\rebuild_submission.ps1` để tự động cập nhật PDF báo cáo và file ZIP nộp bài.",
+  "class_name": "CLASS",
+  "team_name": "TEAM",
+  "student_name": "Họ Tên Sinh Viên",
+  "student_id": "[MSSV]",
+  "team_members": [
+    "[Thành viên 1 - MSSV]",
+    "[Thành viên 2 - MSSV]"
+  ],
+  "instructor": "[Tên Giảng Viên Hướng Dẫn]",
+  "course": "Thiết Kế Số Và Vi Xử Lý",
+  "university": "[Tên Trường / Khoa]",
+  "date": "12/2026",
+  "output_pdf_filename": "HoTenSV.pdf",
+  "output_zip_filename": "CLASS.TEAM.zip"
+}

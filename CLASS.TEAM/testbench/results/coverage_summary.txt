@@ -1,0 +1,54 @@
+========================================================================
+ARM SINGLE-CYCLE CPU FUNCTIONAL COVERAGE SUMMARY
+========================================================================
+
+[1] INSTRUCTION COVERAGE (7/7 Core Subset + Extra Branches)
+  [MET ] ADD  executed              : 41
+  [MET ] SUB  executed              : 33
+  [MET ] AND  executed              : 10
+  [MET ] ORR  executed              : 9
+  [MET ] LDR  executed              : 29
+  [MET ] STR  executed              : 34
+  [MET ] BEQ  encountered           : 5
+  [INFO] Unconditional B executed    : 3
+  [INFO] Other cond B (BNE/BGE/BLT)  : 6
+
+[2] BRANCH & CONTROL-FLOW COVERAGE
+  [MET ] BEQ taken                   : 2
+  [MET ] BEQ not-taken               : 3
+  [MET ] Forward branch taken        : 8
+  [MET ] Backward branch taken       : 2
+  [MET ] Unconditional B taken       : 3
+  [MET ] DP write to Rd=R15 (PC)     : 1
+
+[3] MEMORY ACCESS COVERAGE (DMEM)
+  [INFO] Total LDR count             : 29
+  [MET ] Distinct LDR addrs (>=2)    : 11
+  [MET ] LDR read zero data          : 3
+  [MET ] LDR read non-zero data      : 26
+  [INFO] Total STR count             : 34
+  [MET ] Distinct STR addrs (>=3)    : 15
+  [MET ] STR overwrite same addr     : 3
+  [MET ] LDR read-after-write (RAW)  : 8
+
+[4] OPERAND & ALU FLAG COVERAGE
+  [MET ] Zero operand                : 26
+  [MET ] Equal operands (SrcA==SrcB) : 21
+  [MET ] Different operands (A!=B)   : 72
+  [MET ] Positive operand            : 85
+  [MET ] Negative operand            : 17
+  [MET ] Signed overflow (V=1)       : 3
+  [MET ] Carry out (C=1)             : 31
+  [MET ] Pattern all-0 (0x00000000)  : 26
+  [MET ] Pattern all-1 (0xFFFFFFFF)  : 6
+  [MET ] Pattern alt (0x5555/0xAAAA) : 4
+  [MET ] Pattern single-bit 1s       : 34
+
+[5] INTEGRATION & RESET COVERAGE
+  [MET ] Integration suite pass      : 1
+  [MET ] Startup reset verified      : 1
+  [MET ] Mid-run reset & restart     : 1
+
+========================================================================
+OVERALL COVERAGE: 33 / 33 ITEMS MET (100.0%)
+========================================================================
