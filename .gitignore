@@ -1,6 +1,6 @@
 # Local-only folders & reference documents (kept on disk, excluded from GitHub)
 /ARM_SingleCycle_Quartus/
-/document/
+/document/book.pdf
 /project/
 /report_tools/
 /Tai_Lieu_On_Tap_ARM_Single_Cycle.pdf

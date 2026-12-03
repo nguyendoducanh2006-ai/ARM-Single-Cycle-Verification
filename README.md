@@ -32,6 +32,7 @@ TKS_PROJECT/
 │   │   └── results/                    # Log PASS/FAIL, coverage_summary.txt, CSV & waveform (.wlf, 7 ảnh .png)
 │   ├── run.do                          # Script chạy tự động toàn bộ Unit Tests + 7 Test Suites trên ModelSim
 │   └── NguyenDoDucAnh.pdf              # Báo cáo tổng kết đồ án (19 trang tiếng Việt kèm ảnh ModelSim GUI thật)
+├── document/                           # Đề bài, hướng dẫn ModelSim Tutorial, ARM_Build 2 & ảnh mẫu
 └── README.md                           # Tài liệu mô tả dự án và hướng dẫn chạy
 ```
 
